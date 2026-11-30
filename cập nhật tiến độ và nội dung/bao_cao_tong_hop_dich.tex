@@ -1,0 +1,433 @@
+% Biên dịch khuyến nghị: xelatex bao_cao_tong_hop.tex (chạy 2 lần để cập nhật mục lục)
+\documentclass[12pt,a4paper]{report}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\usepackage{longtable,booktabs,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black,citecolor=blue!50!black}
+\setlength{\parindent}{1.2cm}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Order-to-Cash cho SME thương mại điện tử}
+\rhead{BTL Kiến trúc HTTT và ứng dụng}
+\cfoot{\thepage}
+\sloppy
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large TRƯỜNG/VIỆN: \underline{\hspace{8cm}}\par}
+\vspace{1.2cm}
+{\large HỌC PHẦN: KIẾN TRÚC CÁC HỆ THỐNG THÔNG TIN VÀ ỨNG DỤNG\par}
+\vspace{1.5cm}
+\HRule\\[0.5cm]
+{\Huge\bfseries THIẾT KẾ HỆ THỐNG từ đặt hàng đến thu tiền (ORDER-TO-CASH)\\CHO SME THƯƠNG MẠI ĐIỆN TỬ\par}
+\vspace{0.3cm}
+{\Large COD, QR, vận chuyển, đối soát và đổi trả\par}
+\HRule\\[1.5cm]
+\begin{tabular}{ll}
+Nhóm sinh viên: & Linh -- Phương -- Huyền\\
+Giảng viên: & \underline{\hspace{7cm}}\\
+Ngày cập nhật: & 17/11/2026
+\end{tabular}
+\vfill
+{\large Hà Nội, 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Mở đầu}
+
+\section{Bài toán}
+Đề tài thiết kế luồng từ đặt hàng đến thu tiền (Order-to-Cash) cho một SME bán hàng gia dụng trên website, có một kho trung tâm và một đối tác vận chuyển giả lập. Hệ thống phải bao phủ đặt hàng, tồn kho, COD/QR, vận chuyển, đối soát và đổi trả. Trọng tâm biến thể II-B là giao thất bại, chuyển hoàn, sai lệch tiền COD và sai lệch tồn kho. Quy mô 100--300 đơn/ngày, một website, một kho và một đơn vị vận chuyển là giả định trong tài liệu hướng dẫn II-B; tỷ lệ COD hay thất bại nếu dùng chỉ là dữ liệu kiểm thử.
+
+\section{Phạm vi}
+Trong phạm vi gồm: order capture; giữ chỗ (reservation); QR/COD; lấy–đóng gói–bàn giao hàng (pick--pack--handover); mã vận đơn (tracking); retry/RTO; return/exchange; QC; hoàn tiền (refund); COD/QR đối soát (reconciliation); chênh lệch (discrepancy) và reporting. Ngoài phạm vi gồm mua hàng (procurement), nhiều kho, sàn thương mại (marketplace), sổ cái tổng hợp (general ledger), tối ưu tuyến giao, môi trường thật (production) HA và tích hợp pháp lý hóa đơn điện tử.
+
+\section{Phương pháp và chuẩn tham chiếu}
+TOGAF Standard, 10th Edition tổ chức tầm nhìn kiến trúc (Architecture Vision), bốn miền kiến trúc, khoảng thiếu (gap) và lộ trình (roadmap). ArchiMate 3.2 mô hình hóa tổng quan và quan hệ xuyên lớp. BPMN 2.0.2 mô tả chi tiết phối hợp (collaboration). ISO/IEC 25010:2023 hỗ trợ phân loại thuộc tính chất lượng. OpenAPI mô tả HTTP API; OWASP API bảo mật (Security) Top 10 hỗ trợ rà soát bảo mật. VietQRPay/NAPAS là căn cứ cho QR có mã tham chiếu. Tài liệu dùng tác nhân tổng quát Ngân hàng/Đơn vị cung cấp thanh toán QR, có thể là ngân hàng, cổng thanh toán, PSP hoặc giả lập (mock); không tuyên bố NAPAS trực tiếp thông báo gọi về (callback) cho shop.
+
+\chapter{Hướng dẫn đọc và thuật ngữ}
+
+\section{Cách hiểu đề tài bằng ngôn ngữ thông thường}
+Từ đặt hàng đến thu tiền (Order-to-Cash, O2C) có thể hiểu là ``từ lúc nhận đơn đến lúc nhận và kiểm tra xong tiền''. Với cửa hàng trực tuyến, hành trình gồm: khách đặt hàng; hệ thống tạm giữ hàng; khách chọn COD hoặc QR; kho đóng gói; đơn vị vận chuyển giao; hàng có thể giao thành công, chuyển hoàn hoặc được khách trả sau giao; cuối cùng kế toán kiểm tra số tiền phải nhận với bảng kê và ngân hàng.
+
+\section{Các khái niệm dễ nhầm}
+\begin{longtable}{p{0.25\textwidth}p{0.65\textwidth}}
+\toprule
+\textbf{Thuật ngữ} & \textbf{Giải thích dễ hiểu}\\
+\midrule\endhead
+Giữ chỗ tồn kho (reservation) & Tạm dành hàng cho một đơn để đơn khác không mua mất. Nếu khách không trả QR đúng hạn, hàng được giải phóng để bán lại.\\
+Sổ biến động (ledger) & Danh sách chỉ ghi thêm, lưu từng lần hàng hoặc tiền tăng/giảm. Nếu sai thì thêm bản ghi điều chỉnh thay vì xóa lịch sử.\\
+Webhook/callback & Đối tác chủ động gọi về hệ thống khi có sự kiện, ví dụ Đơn vị QR báo đã nhận tiền hoặc đơn vị vận chuyển (carrier) báo đã giao.\\
+Xử lý lặp an toàn (idempotency) & Cùng thông báo đến nhiều lần vẫn chỉ tạo một kết quả nghiệp vụ. Mười thông báo gọi về (callback) ``đã trả tiền'' vẫn chỉ ghi tiền một lần.\\
+Inbox/Outbox & hộp thư nhận (Inbox) lưu thông điệp nhận vào để chống trùng; hộp thư gửi (Outbox) lưu việc cần gửi ra để có thể thử lại khi mạng lỗi.\\
+RTO/chuyển hoàn & Hàng quay về vì chưa giao thành công. Khác với trả hàng (return) là khách đã nhận rồi mới yêu cầu trả.\\
+RMA/phiếu đổi trả & Hồ sơ có mã riêng, ghi đơn gốc, lý do, sản phẩm và trạng thái xử lý đổi/trả.\\
+QC/kiểm tra chất lượng & Kiểm tra hàng quay về có thể nhập lại để bán hay phải đưa vào khu cách ly.\\
+Đối soát ba chiều & COD: số phải thu--ĐVVC báo đã thu--tiền gross chuyển về; QR: sổ thanh toán (Payment Ledger)--bảng kê Đơn vị QR--ngân hàng.\\
+Phí giao thu khách & Khoản hiển thị ở bước thanh toán (checkout) và cộng vào tổng đơn; là doanh thu/thu hồi chi phí của shop.\\
+Hóa đơn phí ĐVVC & Chi phí dịch vụ shop kiểm theo vận đơn/biểu phí và thanh toán riêng theo tháng; không khấu trừ COD.\\
+Chênh lệch (discrepancy) & Trường hợp số tiền, mã giao dịch hoặc phí không khớp; hệ thống phải mở hồ sơ xử lý thay vì âm thầm sửa.\\
+Mã liên kết (correlation ID) & Mã chung giúp tìm mọi nhật ký (log) và thao tác thuộc cùng một đơn hoặc một luồng xử lý.\\
+Phân quyền theo vai trò (RBAC) & Mỗi vai trò chỉ làm đúng phần việc; ví dụ nhân viên kho không được điều chỉnh tiền.\\
+\bottomrule
+\end{longtable}
+
+\section{Cách đọc các mã trong báo cáo}
+FR là yêu cầu chức năng, tức hệ thống phải làm được việc gì. NFR là yêu cầu chất lượng, tức hệ thống phải nhanh, an toàn và đáng tin đến mức nào. ADR là phiếu ghi quyết định kiến trúc và lý do. TC là trường hợp kiểm thử. WP là gói công việc triển khai. Các thuật ngữ tiếng Anh vẫn được giữ trong ngoặc để đối chiếu với chuẩn và công cụ vẽ.
+
+\chapter{TOGAF và tầm nhìn kiến trúc (Architecture Vision)}
+
+\section{Phiếu yêu cầu thực hiện kiến trúc}
+Phần này là ``đề bài chính thức'' của công việc thiết kế: ai yêu cầu, vấn đề nào cần giải quyết, giới hạn ở đâu và phải bàn giao những gì.
+\begin{longtable}{p{0.25\textwidth}p{0.67\textwidth}}
+\toprule
+\textbf{Thuộc tính} & \textbf{Nội dung}\\
+\midrule\endhead
+Nhà tài trợ (Sponsor) & Chủ doanh nghiệp SME.\\
+Vấn đề & Dữ liệu đơn--tồn--giao--tiền phân tán; COD thủ công; QR chưa gắn chắc với đơn; RTO/đổi trả làm lệch tồn và tiền.\\
+Mục tiêu & Kiến trúc đích và lộ trình O2C xuyên suốt, kiểm soát ngoại lệ và truy vết tài chính.\\
+Tổ chức & Sales/CSKH, kho, kế toán, IT; khách hàng, đơn vị vận chuyển (carrier) và Ngân hàng/Đơn vị cung cấp thanh toán QR là tác nhân bên ngoài (external actor).\\
+Ràng buộc & Một website, một kho trung tâm, một đơn vị vận chuyển (carrier), 100--300 đơn/ngày và một Đơn vị QR giả lập; ngân sách và đội ngũ SME.\\
+Đầu ra & TOGAF, sáu ArchiMate góc nhìn (viewpoint), ba BPMN, bốn ADR, risk/traceability, bản chạy thử (prototype) và 12 slide bảo vệ.\\
+\bottomrule
+\end{longtable}
+
+\section{Tầm nhìn, bên liên quan và mục tiêu}
+Vision là một nền tảng tích hợp, trong đó từng đơn được truy vết từ tạo đơn, giữ chỗ, thanh toán COD/QR, giao nhận, đổi trả đến khi tiền và tồn kho được đối soát. Kiến trúc ưu tiên đơn giản, kiểm toán (audit) và xử lý lặp an toàn (idempotency).
+
+Mỗi bên liên quan có một mối quan tâm khác nhau. Chủ shop quan tâm dòng tiền; kho quan tâm số lượng hàng; kế toán quan tâm bảng kê; khách hàng quan tâm giao hàng và đổi trả. Vì vậy kiến trúc cần nhiều góc nhìn thay vì một sơ đồ duy nhất.
+
+\begin{table}[H]
+\centering
+\caption{Bên liên quan, vai trò và mối quan tâm}
+\begin{tabularx}{\textwidth}{p{0.22\textwidth}YY}
+\toprule
+\textbf{Bên liên quan} & \textbf{Vai trò/chức năng} & \textbf{Mối quan tâm chính}\\
+\midrule
+Chủ doanh nghiệp & Quyết định đầu tư, phê duyệt chính sách và theo dõi hoạt động & Chi phí, doanh thu và dòng tiền\\
+Khách hàng & Đặt hàng, thanh toán, nhận hàng và yêu cầu đổi/trả & Thanh toán an toàn, dễ theo dõi đơn\\
+Nhân viên bán hàng/CSKH & Kiểm tra thông tin, hỗ trợ tra cứu đơn và phối hợp giao lại & Thông tin chính xác, hỗ trợ khách kịp thời\\
+Nhân viên kho & Đóng gói, bàn giao, nhận và kiểm hàng hoàn & Tồn chính xác, tránh nhập/xuất trùng\\
+Nhân viên kế toán & Đối soát, theo dõi chênh lệch và thanh toán hóa đơn đã duyệt & Dòng tiền, công nợ và chứng từ đầy đủ\\
+Đơn vị vận chuyển & Giao hàng, thu hộ qua nhân viên giao hàng (shipper), chuyển COD vào tài khoản shop và xuất hóa đơn phí riêng & Thông tin vận đơn chính xác, đối soát đúng kỳ\\
+Ngân hàng/Đơn vị cung cấp thanh toán QR & Quản lý giao dịch QR, gửi kết quả và xử lý hoàn tiền theo yêu cầu & Số tiền và mã tham chiếu chính xác\\
+Bộ phận IT/vận hành hệ thống & Duy trì tích hợp, giám sát, phân quyền và sao lưu & Bảo mật, phục hồi và bảo trì\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{longtable}{p{0.27\textwidth}p{0.65\textwidth}}
+\caption{mục tiêu (Goal) và KPI thiết kế}\\
+\toprule
+\textbf{mục tiêu (Goal)} & \textbf{Outcome/KPI}\\
+\midrule\endfirsthead
+\toprule\textbf{mục tiêu (Goal)} & \textbf{Outcome/KPI}\\\midrule\endhead
+G-01 Quản lý đơn thống nhất & Ít nhất 95\% đơn hợp lệ đi qua bản chạy thử (prototype) không nhập lại dữ liệu.\\
+G-02 Cải thiện đối soát COD & Mọi khoản COD dự kiến được so với ĐVVC báo thu và tiền doanh nghiệp nhận; lệch thành hồ sơ (case).\\
+G-03 Quản lý hàng hoàn nhất quán & Mọi giao thất bại/RTO có lần giao, phiếu nhận hoàn và kết quả QC.\\
+G-04 Tồn kho chính xác & Không oversell; chỉ tăng hàng bán được sau khi nhận thực tế và QC đạt.\\
+G-05 Truy vết & Thay đổi quan trọng có reference, time, source, actor/correlation ID.\\
+G-06 Dễ mở rộng & Thêm đơn vị vận chuyển (carrier)/Đơn vị QR qua bộ kết nối (adapter) mà không sửa logic lõi.\\
+\bottomrule
+\end{longtable}
+
+\section{Nguyên tắc}
+\begin{enumerate}[label=AP-0\arabic*]
+\item Nguồn dữ liệu có thẩm quyền: mỗi miền có thành phần (component) sở hữu rõ ràng.
+\item Tách trạng thái đơn, vận chuyển, thanh toán và đổi/trả.
+\item Truy vết thay đổi; tiền/tồn sửa sai bằng bút toán (entry) đảo hoặc điều chỉnh.
+\item Tích hợp có thể phục hồi: chống trùng, thử lại (retry), đồng bộ lại và manual queue.
+\item Đơn giản phù hợp SME: ứng dụng một khối chia phân hệ (modular monolith) và PostgreSQL; chỉ tách khi có số đo.
+\end{enumerate}
+
+\section{Chính sách tiền hàng và phí vận chuyển}
+Tổng khách phải trả bằng tiền hàng sau giảm giá cộng phí vận chuyển hiển thị tại bước thanh toán (checkout). Shop cấu hình phí thu khách ít nhất bằng chi phí vận chuyển ước tính và có thể cộng mức đệm nhỏ; đây là chính sách giá của shop. Với COD, đơn vị vận chuyển (carrier) thu đúng tổng tiền đơn (grand total); cuối tháng shop đối chiếu dự kiến thu (expected) với bảng kê đã thu (collected), xử lý không khớp (mismatch) rồi đơn vị vận chuyển chuyển đủ COD gross. Bank credit là nguồn thứ ba để đóng kỳ. Với QR, Ngân hàng/Đơn vị cung cấp thanh toán QR tạo intent đúng tổng tiền đơn; vận đơn có COD amount bằng 0. Bài tập giả định QR fee bằng 0.
+
+Đơn vị vận chuyển (Carrier) không khấu trừ phí dịch vụ vào COD. Cuối tháng đơn vị vận chuyển xuất hóa đơn phí riêng; shop so hóa đơn với shipment/tracking và biểu phí rồi thanh toán bằng một dòng tiền ra riêng. Vì vậy phí giao hàng thu khách (Customer Shipping Charge), tiền COD chuyển về (COD Remittance) và hóa đơn phí vận chuyển (Carrier Invoice) là ba khái niệm khác nhau.
+
+\section{Yêu cầu chức năng}
+\begin{longtable}{p{0.12\textwidth}p{0.35\textwidth}p{0.43\textwidth}}
+\toprule
+\textbf{ID} & \textbf{Yêu cầu} & \textbf{tiêu chí chấp nhận (Acceptance) tóm tắt}\\
+\midrule\endhead
+FR-01 & Tạo/theo dõi đơn & Đơn có dòng hàng, tổng tiền, địa chỉ và lịch sử trạng thái.\\
+FR-02 & Kiểm tra/giữ tồn & trọn gói (cùng thành công hoặc cùng hủy; Atomic) giữ chỗ (reservation) khi xác nhận; số có thể bán không âm.\\
+FR-03 & Chọn COD hoặc QR & COD amount hoặc QR intent bằng tổng tiền đơn (grand total) gồm phí giao khách trả; vận đơn QR có COD bằng 0.\\
+FR-04 & Tạo/theo dõi giao & Shipment/tracking và trạng thái chuẩn hóa từ đơn vị vận chuyển (carrier).\\
+FR-05 & Kết quả giao & Mỗi lần giao có thành công/thất bại, thời gian, lý do, reference.\\
+FR-06 & Giao lại/chuyển hoàn & thử lại (Retry) theo chính sách (policy); hết lượt chuyển RTO.\\
+FR-07 & Nhận/QC hàng hoàn & Chỉ nhập lại kho bán (restock) sau nhận thực tế và QC đạt; scan lặp là no-op.\\
+FR-08 & Đối soát COD & Theo tháng so dự kiến thu (expected) gross, đơn vị vận chuyển (carrier) reported đã thu (collected) và gross tiền chuyển về (remittance); không trừ hóa đơn phí vận chuyển (carrier invoice).\\
+FR-09 & Chênh lệch COD & hồ sơ (Case) có amount, cause, người phụ trách (owner), bằng chứng (evidence) và trạng thái (status).\\
+FR-10 & Lịch sử trạng thái & Order/stock/payment change có source, time, tác nhân (actor), correlation.\\
+FR-11 & Báo cáo & Giao thất bại, hàng hoàn và COD phải thu.\\
+FR-12 & RBAC & Customer, CSKH, kho, kế toán, người phụ trách (owner) chỉ dùng đúng quyền.\\
+\bottomrule
+\end{longtable}
+
+Yêu cầu riêng II-B: REQ-COD-01 là luồng giao thất bại/RTO; REQ-COD-02 là đối soát COD gross ba chiều và gắn cờ thiếu chứng từ/chênh lệch; REQ-COD-03 là chỉ tăng tồn sau nhận thực tế và QC, chống ghi trùng. EXT-01 là QR intent đúng tổng tiền đơn (grand total), thông báo gọi về (callback) xác thực và QR fee bằng 0; EXT-02 là đổi/trả/hoàn tiền; EXT-03 là đối soát QR với Đơn vị QR và ngân hàng.
+
+\section{Yêu cầu phi chức năng}
+Yêu cầu chức năng nói hệ thống phải làm được việc gì; yêu cầu phi chức năng nói hệ thống phải hoạt động tốt đến mức nào. Ví dụ, tra cứu đơn là chức năng, còn ``95\% lần tra cứu dưới 2 giây'' là chất lượng có thể đo.
+\begin{longtable}{p{0.12\textwidth}p{0.22\textwidth}p{0.54\textwidth}}
+\toprule
+\textbf{ID} & \textbf{Thuộc tính} & \textbf{chỉ số đo (Measure)}\\
+\midrule\endhead
+NFR-01 & Hiệu năng & 50 virtual users, p95 GET order dưới 2 giây, error dưới 1\%.\\
+NFR-02 & Tính sẵn sàng & Mục tiêu 99.5\%/tháng; bản chạy thử (prototype) có health/restart bằng chứng (proof).\\
+NFR-03 & Nhất quán/chống trùng & 10 callback/scan lặp chỉ tạo một ledger/event nghiệp vụ có hiệu lực.\\
+NFR-04 & Khả năng phục hồi & thử lại (Retry) có giãn cách, đồng bộ lại, manual queue, không mất request.\\
+NFR-05 & Bảo mật & Xác thực, RBAC, thông báo gọi về (callback) verification, TLS, secret ngoài code.\\
+NFR-06 & Truy vết & Actor/source/time/correlation/reference cho thay đổi quan trọng.\\
+NFR-07 & Bảo trì & Tách logic đơn, tồn, vận chuyển, đối soát; không ghi bảng chéo phân hệ (module).\\
+NFR-08 & Toàn vẹn tài chính & Tiền khách trả, COD gross tiền chuyển về (remittance) và hóa đơn phí vận chuyển (carrier invoice) tách biệt; mọi chênh lệch có case/status.\\
+\bottomrule
+\end{longtable}
+
+\section{Hiện trạng--Kiến trúc đích--Khoảng thiếu và Lộ trình}
+Bảng tóm tắt đối chiếu hiện trạng giả định và kiến trúc đích theo bốn miền ADM. Các mã khoảng thiếu dùng chung với mục 5 của tài liệu TOGAF.
+\begin{longtable}{p{0.14\textwidth}p{0.23\textwidth}p{0.27\textwidth}p{0.24\textwidth}}
+\toprule
+\textbf{Miền} & \textbf{Hiện trạng} & \textbf{Kiến trúc đích} & \textbf{Khoảng thiếu}\\
+\midrule\endhead
+Nghiệp vụ (B) & Chép đơn, ghi tồn bằng Excel, tra cứu giao thủ công và dò bảng kê cuối tháng & Luồng bàn giao đơn, giữ hàng, xử lý giao lại, kiểm hàng hoàn và đối soát tiền thực nhận & GAP-B01--B04. Thiếu luồng bàn giao, quy tắc tồn, xử lý hàng hoàn và quy trình đối soát.\\
+Dữ liệu (C) & Mã đơn, vận đơn và chứng từ rải rác & Mã liên kết, trạng thái riêng và lịch sử biến động tồn, tiền & GAP-D01--D02. Thiếu định danh, liên kết và dữ liệu truy vết.\\
+Ứng dụng (C) & Website nhận đơn, các bước sau xử lý thủ công & OMS, phân hệ kho, vận chuyển, đổi/trả, tích hợp QR, đối soát và báo cáo & GAP-A01--A03. Thiếu tích hợp giữa các bước và xử lý sự kiện, chứng từ tập trung.\\
+Công nghệ (D) & Hồ sơ trên máy cá nhân và ứng dụng nhắn tin & Hạ tầng tập trung, kiểm soát truy cập, ghi nhật ký, giám sát và sao lưu & GAP-T01. Thiếu môi trường vận hành và kiểm soát khôi phục tập trung.\\
+\bottomrule
+\end{longtable}
+
+Lộ trình (Roadmap) ba giai đoạn: WP-01 Chuẩn hóa dữ liệu/trạng thái $\rightarrow$ WP-02 Order/Inventory $\rightarrow$ WP-03 Shipping/Returns $\rightarrow$ WP-04 COD đối soát (Reconciliation) $\rightarrow$ WP-05 Reporting/Operational Controls và triển khai thử (pilot).
+
+\chapter{ArchiMate 3.2}
+
+\section{Quy ước}
+ArchiMate dùng để vẽ bức tranh tổng thể qua ba tầng: tầng nghiệp vụ cho biết ai làm gì; tầng ứng dụng cho biết phần mềm nào hỗ trợ; tầng công nghệ cho biết phần mềm chạy ở đâu. BPMN mới mô tả chi tiết thứ tự từng bước.
+
+Giao thực hiện (Assignment) gán active structure cho hành vi (behavior); hiện thực hóa (Realization) nối process/function tới dịch vụ (service) và đối tượng dữ liệu (data object) tới đối tượng nghiệp vụ (business object); phục vụ (Serving) mô tả dịch vụ lớp dưới phục vụ lớp trên; truy cập (Access) mô tả đọc/ghi; kích hoạt (Triggering) mô tả trước--sau nhân quả; Flow chỉ dùng khi truyền dữ liệu, tiền hoặc hàng và phải có nhãn.
+
+\section{động cơ (Motivation) và chiến lược (Strategy) góc nhìn (viewpoints)}
+Bên liên quan (Stakeholder) gồm người phụ trách (Owner), Customer, Accountant, Warehouse, CSKH và IT. động lực (Driver) gồm tăng đơn online, giao thất bại/RTO, khó đối soát COD/QR, lệch tồn và kỳ vọng đổi trả. đánh giá hiện trạng (Assessment) gồm dữ liệu phân tán, không mã liên kết (correlation ID), trạng thái trộn và thiếu kiểm toán (audit). kết quả (Outcome) hiện thực G-01--G-06; AP-01--05 và ràng buộc (constraint) ảnh hưởng yêu cầu (requirements). ý nghĩa (Meaning) quan trọng là ``đã giao không đồng nghĩa đã nhận tiền'', ``hàng đã về không đồng nghĩa có thể bán'' và ``phí khách trả không đồng nghĩa hóa đơn đơn vị vận chuyển (carrier) của shop''.
+
+Chiến lược (Strategy) gồm nguồn lực (Resource) là nhân sự, dữ liệu, hợp đồng ĐVVC/Đơn vị QR và nền tảng; năng lực (Capability) là điều phối đơn, kiểm soát tồn, quản lý giao/hoàn, đối soát COD và truy vết; chuỗi giá trị (Value Stream) là tiếp nhận $\rightarrow$ giữ hàng/xác nhận tiền $\rightarrow$ giao $\rightarrow$ xử lý hoàn $\rightarrow$ đối soát; hướng hành động (Course of Action) là chuẩn hóa dữ liệu, O2C tích hợp gọn, tích hợp phục hồi và ledger/case.
+
+\section{Business góc nhìn (viewpoint)}
+\begin{longtable}{p{0.28\textwidth}p{0.25\textwidth}p{0.36\textwidth}}
+\toprule
+\textbf{quy trình nghiệp vụ (Business Process)} & \textbf{dịch vụ (Service)} & \textbf{đối tượng nghiệp vụ (Business Object)}\\
+\midrule\endhead
+P1 Capture/Confirm Order & Order Placement & Order, chỉ dẫn thanh toán (Payment Instruction)\\
+P2 Reserve/Fulfill & hoàn tất đơn (Fulfillment) & giữ chỗ (Reservation), Stock Record\\
+P3 Collect/Confirm Payment & Payment & Payment, QR Reference, khoản COD phải thu (COD Receivable)\\
+P4 Deliver/Handle thất bại (Failure) & Delivery mã vận đơn (Tracking) & vận đơn (Shipment), lần giao hàng (Delivery Attempt)\\
+P5 Return/Exchange/QC & Return/Exchange & RMA, hàng bị trả (Returned Item), kết quả kiểm hàng (QC Result)\\
+P6 Reconcile/Close & đối soát (Reconciliation) & COD/QR bảng kê (Statement), tiền COD chuyển về (COD Remittance), hóa đơn phí vận chuyển (Carrier Invoice), hồ sơ (Case)\\
+\bottomrule
+\end{longtable}
+
+\section{Application góc nhìn (viewpoint)}
+\begin{longtable}{p{0.23\textwidth}p{0.30\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{thành phần (Component)} & \textbf{chức năng (Function)} & \textbf{dịch vụ ứng dụng (Application Service)}\\
+\midrule\endhead
+Storefront/Backoffice & Customer/Admin Interaction & Order UI, Operations UI\\
+Order & Order vòng đời (Lifecycle) & Order Management\\
+Inventory & Reservation/Stock sổ biến động (Ledger) & Inventory\\
+Payment & Intent/Payment sổ biến động (Ledger) & Payment\\
+Vận chuyển (Shipping) & vận đơn (Shipment) vòng đời (Lifecycle) & vận chuyển\\
+Trả hàng (Return) & RMA/Disposition & trả hàng\\
+Đối soát (Reconciliation) & Matching/Case/Analytics & đối soát, Reporting\\
+Carrier/QR Payment bộ kết nối (Adapter) & External Translation & Integration dịch vụ (Services)\\
+\bottomrule
+\end{longtable}
+
+Trạng thái (State) quyền sở hữu (ownership) được tách: Order lưu item subtotal, phí giao hàng thu khách (customer shipping charge) và tổng tiền đơn (grand total) nhưng không chứa vận đơn (shipment) trạng thái; giữ chỗ (Reservation) có ACTIVE/COMMITTED/RELEASED/EXPIRED; Payment có PENDING/PAID/FAILED/EXPIRED/REFUNDED; vận đơn có CREATED/HANDED\_OVER/IN\_TRANSIT/DELIVERED/FAILED/RETURNING/RETURNED; RMA có REQUESTED đến CLOSED. StockEntry và PaymentEntry là chỉ ghi thêm (append-only). CarrierInvoice có RECEIVED/VERIFIED/DISPUTED/APPROVED/PAID và không nằm trong sổ thanh toán (Payment Ledger).
+
+Giao diện ứng dụng (Application Interface) gồm Orders/Operations API, bộ kết nối đơn vị vận chuyển (Carrier Adapter) API/webhook, bộ kết nối thanh toán QR (QR Payment Adapter) API/webhook, Statement/Invoice Import và thỏa thuận (contract) nội bộ. phối hợp ứng dụng (Application Collaboration) Order hoàn tất đơn (Fulfillment) ghép Order--Inventory--Shipping; Financial Closing ghép Payment--Reconciliation. Các sự kiện ứng dụng (Application Event) như OrderConfirmed, ShipmentFailed/Returned, MonthlyCODStatementImported, CODRemittanceReceived và CarrierInvoiceImported kích hoạt chức năng (function) kế tiếp.
+
+\section{kiến trúc dữ liệu (Data architecture)}
+Mức khái niệm mô tả Customer--Order--CustomerShippingCharge--Stock--Payment--Shipment--Return--CODRemittance--CarrierInvoice--ReconciliationCase. Mức logic chỉ ra thực thể, quan hệ, \code{order\_id} xuyên suốt và unique key cho external event/tracking/RMA/invoice. Mức vật lý dùng PostgreSQL schema theo phân hệ (module), transaction/constraint, sổ biến động (ledger) chỉ ghi thêm (append-only), object storage chứng từ, index, sao lưu (backup) và retention. Vòng đời dữ liệu là tạo, sử dụng/chia sẻ, đối soát, lưu giữ và ẩn/xóa theo chính sách.
+
+\section{Technology và chuyển đổi (Migration) góc nhìn (viewpoints)}
+Máy ảo đám mây (Cloud VM) được mô hình là nút hạ tầng (Node); compute là thiết bị (Device); Linux, máy chủ trung gian (reverse proxy), môi trường chạy Python (Python runtime), PostgreSQL DBMS và scheduler/worker là phần mềm hệ thống (System Software); package, schema, bảng kê (statement), hóa đơn (invoice), sao lưu (backup) và nhật ký (log) là hiện vật kỹ thuật (Artifact). Internet/VPC là mạng truyền thông (Communication Network); HTTPS, DB và sao lưu connection là đường kết nối (Path); public HTTPS/private DB điểm truy cập (endpoint) là giao diện công nghệ (Technology Interface). TLS ingress, relational storage, scheduled execution, backup/restore và logging/monitoring là dịch vụ công nghệ (Technology Service). đơn vị vận chuyển (Carrier) API và QR Payment Provider API là nút bên ngoài (External Node) qua HTTPS.
+
+Hiện trạng (Baseline), ba giai đoạn và đích (Target) được hiện thực bởi WP-01--05. gói công việc (Work Package) hiện thực sản phẩm bàn giao (Deliverable); sản phẩm bàn giao hiện thực mốc kiến trúc (Plateau); khoảng thiếu (Gap) liên kết gói công việc; sự kiện triển khai (Implementation Event) M1--M5 đánh dấu chuẩn hóa, chạy thử đơn--tồn, E2E giao--hoàn, đạt đối soát và nghiệm thu triển khai thử (pilot).
+
+\chapter{BPMN 2.0}
+
+BPMN là lưu đồ quy trình có quy tắc. khung tổ chức (Pool) là một tổ chức độc lập; làn vai trò (lane) là vai trò bên trong tổ chức; công việc (task) là việc cần làm; sự kiện (event) là điều đã xảy ra; điểm rẽ nhánh (gateway) là điểm rẽ nhánh; luồng thông điệp (message flow) là thông điệp giữa các tổ chức.
+
+\section{BPMN-01: Order--Payment--Fulfillment}
+Tác nhân khởi động (Trigger) là customer submit order. SME tính tổng tiền đơn (grand total) bằng tiền hàng sau giảm giá cộng phí giao khách trả rồi trọn gói (cùng thành công hoặc cùng hủy; atomic) giữ hàng (reserve). Với COD, số dự kiến phải thu và số COD trên vận đơn đều bằng tổng tiền đơn. Khi giao thành công, nhân viên giao hàng (shipper) thu đúng số này từ khách thay mặt ĐVVC. ĐVVC ghi nhận số đã thu theo mã vận đơn để lập bảng kê cuối tháng. Với QR, Ngân hàng/Đơn vị cung cấp thanh toán QR tạo intent đúng tổng tiền đơn, QR fee bằng 0; sau thông báo gọi về (callback) hợp lệ hệ thống tạo vận đơn (shipment) có COD amount bằng 0. hẹn giờ (Timer) hết hạn làm expire và release giữ chỗ (reservation).
+
+Ký pháp bắt buộc: XOR cho tồn/phương thức; intermediate message catch cho payment; interrupting hẹn giờ (timer) boundary cho QR quá hạn (timeout); luồng thông điệp (message flow) giữa Customer--SME--Đơn vị QR--Carrier; không dùng luồng tuần tự (sequence flow) xuyên khung tổ chức (pool).
+
+\section{BPMN-02: giao thất bại (Delivery Failure), RTO và Return/Exchange}
+Hai tác nhân khởi động (trigger) được tách: đơn vị vận chuyển (carrier) gửi giao thất bại (delivery failure) trước khi delivered; hoặc customer tạo return/exchange sau delivered. Nếu còn lượt giao và khách đồng ý, đặt lịch thử lại (retry); nếu không, vận đơn (shipment) RETURNING. trả hàng (Return) request phải qua eligibility rồi tạo RMA. Khi kiện về, kho scan tracking/RMA, nhận vào QC; pass thì nhập lại kho bán (RESTOCK), fail thì cách ly (QUARANTINE). QR/RTO hoặc trả hàng tạo hoàn tiền (refund); COD đã thu tạo payout obligation; đổi hàng (exchange) giữ hàng (reserve) SKU thay thế; đơn COD chuyển hoàn chỉ ghi UNCOLLECTED khi xác nhận chưa thu tiền. Nếu thông tin thu tiền chưa rõ hoặc đã báo thu, kế toán xác minh trước khi chốt.
+
+\section{BPMN-03: đối soát (Reconciliation)}
+Cuối tháng, ĐVVC gửi bảng kê tiền nhân viên giao hàng (shipper) đã thu hộ. Shop đối chiếu số phải thu theo đơn với bảng kê rồi ĐVVC chuyển đủ tiền đã thu vào tài khoản ngân hàng của shop. Kế toán xác nhận tiền vào qua sao kê. Kỳ chỉ đóng sau khi ba nguồn khớp. Đơn chuyển hoàn xác nhận chưa thu được loại khỏi số phải chuyển. CarrierInvoice được kiểm riêng theo shipment/tracking và biểu phí rồi shop thanh toán riêng, không net-off COD. QR được match sổ thanh toán (Payment Ledger)--bảng kê Đơn vị QR--ngân hàng với fee bằng 0. không khớp (Mismatch) tạo ReconciliationCase.
+
+\chapter{phiếu ghi quyết định kiến trúc (Architecture Decision Records)}
+
+ADR là phiếu ghi quyết định kiến trúc. Mỗi phiếu nêu bối cảnh, các phương án, lựa chọn của nhóm, lợi ích, bất lợi và điều kiện cần xem lại. Một ADR chỉ chứng minh lựa chọn phù hợp với đề tài này, không khẳng định đó là lựa chọn tốt nhất cho mọi hệ thống.
+
+\section{ADR-01: ứng dụng một khối chia phân hệ (Modular monolith)}
+Chọn một gói triển khai (deployable) chứa các phân hệ (module) có quyền sở hữu (ownership) riêng. Lợi ích là giao dịch (transaction) và vận hành đơn giản; nhược điểm là scale và blast radius theo toàn ứng dụng. Xem lại khi có số đo tải hoặc nhu cầu release độc lập.
+
+Nói đơn giản, toàn bộ phân hệ chạy chung trong một ứng dụng để dễ xây dựng và vận hành, nhưng mã nguồn vẫn chia ranh giới rõ để Order không tự ý sửa dữ liệu của Kho hay Thanh toán.
+
+\section{ADR-02: giữ chỗ (Reservation) và sổ biến động tồn (inventory ledger)}
+Chọn PostgreSQL transaction/compare-and-update, unique order--SKU giữ chỗ (reservation) và chỉ ghi thêm (append-only) StockEntry. Invariant: on-hand bằng tổng available, reserved, allocated, QC và cách ly (quarantine); không âm ngoài approved adjustment. Hàng hoàn chỉ nhập lại kho bán (restock) sau QC pass.
+
+\section{ADR-03: Inbox/Outbox và xử lý lặp an toàn (idempotency)}
+Domain change và OutboxEvent commit cùng giao dịch (transaction). tiến trình nền (Worker) thử lại (retry) exponential. thông báo gọi về (Callback) ghi InboxEvent unique theo provider/external sự kiện (event) ID sau xác thực signature/token/timestamp. Sự kiện lỗi quá ngưỡng vào manual queue. Đổi lại, hệ thống chấp nhận eventual consistency.
+
+\section{ADR-04: COD gross và hóa đơn phí vận chuyển (carrier invoice) tách riêng}
+Chọn sổ thanh toán (Payment Ledger) chứa dự kiến thu (EXPECTED), COLLECTED/PAID, REMITTED, hoàn tiền (REFUND) và ADJUSTMENT. COD đối soát gross theo tháng; CarrierInvoice không nằm trong sổ biến động (ledger) này mà được kiểm và shop thanh toán riêng. QR intent bằng tổng tiền đơn (grand total), QR fee bằng 0 và vận đơn (shipment) COD bằng 0. Kỳ COD khớp khi số phải thu đủ điều kiện, số ĐVVC báo đã thu và số thực nhận qua ngân hàng bằng nhau. Kiểm tra riêng chênh lệch thu và chênh lệch chuyển. Hóa đơn vận chuyển được thanh toán riêng.
+
+\chapter{Kiểm chứng}
+
+Kiểm chứng biến các nhận định như ``hệ thống đáng tin'' thành tình huống có thể thử. danh sách rủi ro (Risk register) liệt kê điều có thể sai; kịch bản kiểm tra chất lượng (quality scenario) quy định cách đo; kiểm thử (test) hồ sơ (case) nêu dữ liệu và kết quả; truy vết (traceability) nối yêu cầu đến thiết kế và bằng chứng.
+
+\section{Rủi ro chính}
+\begin{longtable}{p{0.10\textwidth}p{0.36\textwidth}p{0.43\textwidth}}
+\toprule
+\textbf{ID} & \textbf{Rủi ro} & \textbf{Kiểm soát}\\
+\midrule\endhead
+R-01 & Hai đơn giữ tồn cuối & trọn gói (cùng thành công hoặc cùng hủy; Atomic) giữ chỗ (reservation), unique key, concurrency kiểm thử (test).\\
+R-02 & thông báo gọi về (Callback) lặp & hộp thư nhận (Inbox) key, lặp an toàn (idempotent) handler, sổ biến động (ledger) invariant.\\
+R-03 & thông báo gọi về (Callback) giả mạo & TLS, signature/token, timestamp, rate limit.\\
+R-04 & thông báo gọi về (Callback) mất/sai thứ tự & Outbox/inbox, trạng thái (state) guard, polling/manual queue.\\
+R-05 & RTO nhập hai lần/chưa QC đã bán & Unique scan, QC trạng thái (state), chỉ ghi thêm (append-only) bút toán (entry).\\
+R-06 & Thiếu COD/net-off nhầm phí/invoice sai & Gross đối soát ba nguồn (three-way match); hóa đơn (invoice) riêng; case/approval.\\
+R-07 & Lộ PII/vượt quyền & RBAC, BOLA/BFLA kiểm thử (tests), mask nhật ký (log).\\
+R-08 & Mất DB/VM & sao lưu (Backup), khôi phục (restore) drill, health check.\\
+\bottomrule
+\end{longtable}
+
+\section{kiểm thử (Test) trọng tâm}
+Các kiểm thử (test) dùng cấu trúc Cho trước--Khi--Thì. Ví dụ: cho trước còn 5 sản phẩm; khi 20 người cùng đặt; thì chỉ 5 người thành công và tồn không âm.
+\begin{longtable}{p{0.12\textwidth}p{0.36\textwidth}p{0.42\textwidth}}
+\toprule
+\textbf{TC} & \textbf{tác động thử (Stimulus)} & \textbf{dự kiến thu (Expected)}\\
+\midrule\endhead
+TC-01 & QR 280k hàng + 20k phí giao & Intent/PAID 300k, fee=0, vận đơn (shipment) COD=0.\\
+TC-02 & thông báo gọi về (Callback) giống nhau 10 lần & Một effective payment bút toán (entry); duplicate no-op.\\
+TC-03 & 20 giữ hàng (reserve) cho available=5 & 5 success, 15 conflict, balance không âm.\\
+TC-04 & đơn vị vận chuyển (Carrier) 5xx ba lần & Lần bốn đúng một vận đơn (shipment), thử lại (retry) nhật ký (log) đầy đủ.\\
+TC-05 & COD 500k, tiền chuyển về (remittance) 480k, hóa đơn (invoice) riêng 20k & hồ sơ (Case) thiếu 20k; không net-off hóa đơn; hóa đơn pay riêng.\\
+TC-06 & Scan một RTO hai lần & Một receive, một QC/restock.\\
+TC-07 & CS gọi adjustment & HTTP 403, không đổi sổ biến động (ledger), có kiểm toán (audit).\\
+TC-08 & khôi phục (Restore) sao lưu (backup) & Count/checksum order và sổ biến động (ledger) khớp.\\
+TC-09 & vận đơn (Shipment) sự kiện (event) cũ đến sau delivered & Lưu sự kiện nhưng không rollback trạng thái (state).\\
+TC-10 & QR quá hạn (timeout) race thông báo gọi về (callback) & Một kết quả hợp lệ theo lock và chính sách (policy).\\
+\bottomrule
+\end{longtable}
+
+\section{truy vết (Traceability) mẫu}
+\begin{longtable}{p{0.13\textwidth}p{0.21\textwidth}p{0.25\textwidth}p{0.14\textwidth}p{0.14\textwidth}}
+\toprule
+\textbf{Req} & \textbf{Business} & \textbf{Application} & \textbf{ADR} & \textbf{kiểm thử (Test)}\\
+\midrule\endhead
+FR-02 & P2 Reserve/Fulfill & Inventory dịch vụ (Service) & 02 & 03,10\\
+FR-04/05 & P2/P4 vận chuyển (Shipping) & Shipping/Carrier bộ kết nối (Adapter) & 03 & 04,09\\
+FR-07/REQ-COD-03 & P5 Return/QC & Return/Inventory & 02 & 06\\
+FR-08/09/REQ-COD-02 & P6 Reconcile & đối soát (Reconciliation) & 04 & 05\\
+NFR-03/04 & Integration & Inbox/ledger/outbox & 02,03 & 02,03,04,06\\
+NFR-05 & All & RBAC/adapters & 03 & 07\\
+NFR-08 & P6 & Ledger/case & 04 & 05,08\\
+\bottomrule
+\end{longtable}
+
+\chapter{bản chạy thử (Prototype)}
+
+\section{Phạm vi và kiến trúc}
+Bản chạy thử (Prototype) dùng FastAPI ứng dụng một khối chia phân hệ (modular monolith), SQLite cho chạy thử (demo) và PostgreSQL là đích (target), UI tối giản, giả lập (mock) Ngân hàng/Đơn vị QR, giả lập đơn vị vận chuyển (carrier) và DB-backed hộp thư gửi (outbox) tiến trình nền (worker). Hai lát cắt là QR luồng thuận lợi (happy path) và COD thất bại (failure)--RTO--QC--reconciliation. Non-goal gồm môi trường thật (production) UI, tích hợp thật, HA và sổ cái tổng hợp (general ledger).
+
+Bản chạy thử (Prototype) là bản thử để chứng minh thiết kế, không phải sản phẩm bán hàng thật. giả lập (Mock) là dịch vụ giả lập thay Đơn vị QR/carrier; seed data là dữ liệu mẫu; phân hệ (module) là phân hệ; điểm truy cập (endpoint) là một địa chỉ API cụ thể.
+
+\section{API chính}
+\begin{longtable}{p{0.36\textwidth}p{0.19\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Method/path} & \textbf{vai trò (Role)} & \textbf{Mục đích}\\
+\midrule\endhead
+\code{POST /api/orders} & Customer/CS & Tạo order và giữ hàng (reserve).\\
+\code{GET /api/orders/\{id\}} & Customer/CS & Order detail/timeline.\\
+\code{POST /orders/\{id\}/payments/qr-intents} & Customer & QR intent/reference.\\
+\code{POST /api/webhooks/qr-provider} & Đơn vị QR & Signed/idempotent payment thông báo gọi về (callback).\\
+\code{POST /orders/\{id\}/fulfill} & Warehouse & Pick/pack và vận đơn (shipment) hộp thư gửi (outbox).\\
+\code{POST /api/webhooks/carrier} & đơn vị vận chuyển (Carrier) & vận đơn (Shipment) canonical sự kiện (event).\\
+\code{POST /api/returns} & Customer/CS & RMA.\\
+\code{POST /returns/\{id\}/receive} & Warehouse & Receive RTO/return.\\
+\code{POST /returns/\{id\}/qc} & Warehouse & QC/disposition.\\
+\code{POST /payments/\{id\}/refunds} & Accountant & hoàn tiền (Refund).\\
+\code{POST /reconciliation/batches} & Accountant & Import bảng kê (statement).\\
+\code{POST /carrier-invoices} & Accountant & Import/verify hóa đơn phí vận chuyển (carrier invoice) riêng.\\
+\code{POST /reconciliation/cases/\{id\}/resolve} & Accountant & Resolve/adjust.\\
+\bottomrule
+\end{longtable}
+
+HTTP thỏa thuận (contract): 400 input; 401 auth/signature; 403 vai trò (role); 404 not visible/not found; 409 state/idempotency/stock conflict; 422 business mapping; 429 rate limit; 503 dependency. Error body luôn có machine-readable code và mã liên kết (correlation ID), không có stack trace/PII.
+
+\section{UI và chạy thử (demo)}
+UI gồm bảng tổng quan (Dashboard), chi tiết đơn hàng (Order Detail) với bốn nhãn trạng thái (badge) Order/Payment/Shipment/Return, sổ biến động tồn (Inventory ledger), Return/QC, khu vực đối soát (Reconciliation Workbench) có tab COD gross/QR/carrier hóa đơn (invoice) và giám sát tích hợp (Integration Monitor).
+
+Chạy thử (Demo) QR: item 280k + phí giao hàng thu khách (customer shipping charge) 20k; intent/PAID 300k, fee=0; thông báo gọi về (callback) lặp chỉ một bút toán (entry); vận đơn (shipment) COD=0; bảng kê Đơn vị QR và bank 300k khớp. chạy thử COD: order A expected/collected 300k nhưng tiền chuyển về (remittance) mới 280k trong khi hóa đơn phí vận chuyển (carrier invoice) 20k là hồ sơ riêng, nên vẫn mở hồ sơ (case) thiếu 20k; order B giao thất bại/RTO, duplicate no-op, QC pass và một nhập lại kho bán (restock). Khi đơn vị vận chuyển (carrier) chuyển bù và hóa đơn (invoice) được kiểm/pay riêng, các hồ sơ mới đóng.
+
+\chapter{Đối chiếu bài giảng và đề BTL}
+
+Bộ tài liệu áp dụng TOGAF chọn lọc A--F và quản lý yêu cầu (Requirements Management) thay vì sao chép toàn bộ biểu mẫu ADM. Các chương động cơ (Motivation), chiến lược (Strategy), Business, Application/Data, Technology và triển khai/chuyển đổi (Implementation/Migration) lần lượt sử dụng phần tử được dạy trong Chapter 2.1--8. BPMN-01 là luồng chính; BPMN-02 là ngoại lệ II-B; BPMN-03 là đối soát. Bốn ADR đều so ít nhất hai phương án. Ma trận truy vết, tám rủi ro và các kiểm thử (test) bất thường đáp ứng phần kiểm chứng.
+
+Những sản phẩm cần hoàn thiện bằng công cụ trước khi nộp là file nguồn ArchiMate/BPMN chính thức, ảnh prototype/log kiểm thử và bản PowerPoint 10--12 trang. Nguồn nội dung 12 slide nằm trong \code{09\_slide\_bao\_ve.md}; ma trận đối chiếu chi tiết nằm trong \code{08\_doi\_chieu\_slide\_va\_de\_bai.md}.
+
+\chapter{Kết luận}
+Thiết kế đã khép kín từ đặt hàng đến thu tiền (Order-to-Cash) cho cả COD và QR, đồng thời phân biệt rõ delivery refusal/RTO với return/exchange sau giao. Các invariant quan trọng được đặt tại phân hệ (module) sở hữu: trọn gói (cùng thành công hoặc cùng hủy; atomic) giữ chỗ (reservation) và sổ biến động tồn (stock ledger), sổ thanh toán (payment ledger) và đối soát ba nguồn (three-way reconciliation), inbox/outbox và lặp an toàn (idempotent) thông báo gọi về (callback). Kiến trúc ứng dụng một khối chia phân hệ (modular monolith) giữ độ phức tạp phù hợp SME nhưng vẫn có ranh giới đủ rõ để kiểm thử và tách sau này nếu số đo yêu cầu.
+
+\begin{thebibliography}{9}
+\bibitem{togaf} The Open Group, ``Understanding the TOGAF Standard'', \url{https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard}.
+\bibitem{archimate} The Open Group, ``ArchiMate Certification Exam Q\&A -- Version 3.2'', \url{https://help.opengroup.org/hc/en-us/articles/32115890396562-ArchiMate-Certification-Exam-Q-As}.
+\bibitem{archimate101} The Open Group ArchiMate Community, ``ArchiMate 101'', \url{https://archimate-community.pages.opengroup.org/workgroups/archimate-101/}.
+\bibitem{bpmn} Object Management Group, ``BPMN Version 2.0.2'', \url{https://www.omg.org/spec/BPMN/2.0.2/PDF}.
+\bibitem{iso25010} ISO, ``ISO/IEC 25010:2023'', \url{https://www.iso.org/standard/78176.html}.
+\bibitem{vietqr} NAPAS Developer, ``VietQRPay'', \url{https://developer.napas.com.vn/vi/product/introduce/viet-qr-pay}.
+\bibitem{ghn} GHN, ``Thông báo gọi về (Callback) trạng thái đơn hàng'', \url{https://api.ghn.vn/home/docs/detail?id=84}.
+\bibitem{openapi} OpenAPI Initiative, ``OpenAPI Specification 3.1'', \url{https://spec.openapis.org/oas/v3.1}.
+\bibitem{owasp} OWASP, ``API bảo mật (Security) Top 10 -- 2023'', \url{https://api-security.owasp.org/editions/2023/en/0x11-t10/}.
+\end{thebibliography}
+
+\appendix
+\chapter{Checklist bàn giao}
+\begin{itemize}
+\item Thay tên trường, giảng viên, mã lớp và MSSV trên trang bìa.
+\item Xuất ba BPMN từ công cụ BPMN 2.0 thành PDF/SVG và chèn vào chương BPMN.
+\item Vẽ tối thiểu động cơ (Motivation), Business, Application, Technology và chuyển đổi (Migration) bằng công cụ hỗ trợ ArchiMate 3.2; bổ sung chiến lược (Strategy) nếu trình bày theo bộ tài liệu này.
+\item Đính kèm report kiểm thử (test), screenshot chạy thử (demo) và OpenAPI trong phụ lục.
+\item Chuyển nguồn \code{09\_slide\_bao\_ve.md} thành bộ 10--12 slide PowerPoint/Canva.
+\item Chạy XeLaTeX hai lần và rà soát cảnh báo overfull/table.
+\end{itemize}
+
+\end{document}
