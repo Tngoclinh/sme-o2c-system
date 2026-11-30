@@ -1,5 +1,7 @@
 # BPMN 2.0 — ba quy trình Order-to-Cash
 
+Hướng dẫn vẽ bằng Draw.io cho [BPMN-01](bpmn_01_logic_drawio.md), [BPMN-02](bpmn_02_logic_drawio.md) và [BPMN-03](bpmn_03_logic_drawio.md).
+
 ## Cách đọc sơ đồ BPMN
 
 BPMN là cách vẽ một quy trình giống như lưu đồ nhưng có quy tắc rõ hơn:
@@ -16,15 +18,15 @@ Ba sơ đồ được tách theo ba câu hỏi: xử lý một đơn mới thế
 
 > Mỗi quy trình có tệp `.bpmn` để mở và chỉnh sửa bằng công cụ BPMN 2.0. BPMN-01 có ảnh SVG xuất trực tiếp từ tệp này. BPMN-02 và BPMN-03 có sơ đồ Mermaid để xem nhanh trong Markdown.
 
-Tên bản ghi dùng theo [danh mục Data Object trong ArchiMate](02_archimate_chuan_hoa.md#51-data-object-và-ownership). Khi vẽ BPMN, dùng Data Object để thể hiện thông tin cần đọc hoặc tạo tại một bước. [Phụ lục C](02_archimate_chuan_hoa.md#phụ-lục-c--ý-nghĩa-và-lý-do-cần-từng-data-object) giải thích lý do lưu từng bản ghi.
+Tên bản ghi dùng theo [danh mục Data Object trong ArchiMate](../02_archimate_chuan_hoa/02_archimate_chuan_hoa.md#51-data-object-và-ownership). Khi vẽ BPMN, dùng Data Object để thể hiện thông tin cần đọc hoặc tạo tại một bước. [Phụ lục C](../02_archimate_chuan_hoa/02_archimate_chuan_hoa.md#phụ-lục-c--ý-nghĩa-và-lý-do-cần-từng-data-object) giải thích lý do lưu từng bản ghi.
 
 ## 1. BPMN-01 — Luồng chính đặt hàng, thanh toán COD/QR và giao hàng
 
 ### 1.1 Sơ đồ BPMN 2.0
 
-![BPMN-01 — Đặt hàng, thanh toán COD hoặc QR và giao hàng](../diagrams/bpmn_01_order_payment_fulfillment.svg)
+![BPMN-01 — Đặt hàng, thanh toán COD hoặc QR và giao hàng](../../diagrams/bpmn_01_order_payment_fulfillment.svg)
 
-[Mở ảnh để phóng to](../diagrams/bpmn_01_order_payment_fulfillment.svg) · [Tệp nguồn BPMN 2.0](../diagrams/bpmn_01_order_payment_fulfillment.bpmn) · [Mã xuất ảnh](../diagrams/export_bpmn_svg.py)
+[Mở ảnh để phóng to](../../diagrams/bpmn_01_order_payment_fulfillment.svg) · [Tệp nguồn BPMN 2.0](../../diagrams/bpmn_01_order_payment_fulfillment.bpmn) · [Mã xuất ảnh](../../diagrams/export_bpmn_svg.py)
 
 ### 1.2 Mô tả ngắn gọn
 
@@ -51,7 +53,7 @@ Tên bản ghi dùng theo [danh mục Data Object trong ArchiMate](02_archimate_
 
 ### 1.3 Chi tiết phối hợp tác nhân và hệ thống theo TOGAF và ArchiMate
 
-Mỗi dòng đi theo một giai đoạn trên sơ đồ, từ tác nhân nghiệp vụ đến thành phần xử lý, bản ghi được sử dụng và yêu cầu cần đáp ứng. [Yêu cầu trong TOGAF](01_togaf_chuan_hoa.md) · [Thành phần và dữ liệu trong ArchiMate](02_archimate_chuan_hoa.md)
+Mỗi dòng đi theo một giai đoạn trên sơ đồ, từ tác nhân nghiệp vụ đến thành phần xử lý, bản ghi được sử dụng và yêu cầu cần đáp ứng. [Yêu cầu trong TOGAF](../01_togaf_chuan_hoa.md) · [Thành phần và dữ liệu trong ArchiMate](../02_archimate_chuan_hoa/02_archimate_chuan_hoa.md)
 
 | Giai đoạn BPMN | Tác nhân nghiệp vụ | Thành phần ứng dụng và dữ liệu | Cơ chế kỹ thuật và yêu cầu đáp ứng |
 |---|---|---|---|
@@ -91,7 +93,7 @@ Cả hai đều làm kiện hàng quay về kho, nhưng ý nghĩa về tiền v�
 
 ### 2.2 Sơ đồ quy trình
 
-[Mở nguồn BPMN 2.0](../diagrams/bpmn_02_failed_delivery_return.bpmn) · [Nguồn Mermaid xem nhanh](../diagrams/bpmn_02_failed_delivery_return.mmd)
+[Mở nguồn BPMN 2.0](../../diagrams/bpmn_02_failed_delivery_return.bpmn) · [Nguồn Mermaid xem nhanh](../../diagrams/bpmn_02_failed_delivery_return.mmd)
 
 ```mermaid
 flowchart LR
@@ -214,7 +216,7 @@ Kế toán không nên chỉ tin một file do đối tác gửi. Với COD, cu�
 
 ### 3.2 Sơ đồ quy trình
 
-[Mở nguồn BPMN 2.0](../diagrams/bpmn_03_reconciliation.bpmn) · [Nguồn Mermaid xem nhanh](../diagrams/bpmn_03_reconciliation.mmd)
+[Mở nguồn BPMN 2.0](../../diagrams/bpmn_03_reconciliation.bpmn) · [Nguồn Mermaid xem nhanh](../../diagrams/bpmn_03_reconciliation.mmd)
 
 ```mermaid
 flowchart LR

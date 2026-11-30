@@ -1,4 +1,4 @@
-> **Bản nháp lịch sử:** giữ để xem quá trình làm bài. Bản dùng để nộp và đã đối chiếu slide là `02_archimate_chuan_hoa.md`.
+> **Bản nháp lịch sử** dùng để xem quá trình làm bài. Bản dùng để nộp và đã đối chiếu slide nằm trong [tài liệu ArchiMate](../02_archimate_chuan_hoa/02_archimate_chuan_hoa.md).
 
 1. Motivation
 

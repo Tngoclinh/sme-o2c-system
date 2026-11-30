@@ -22,7 +22,7 @@ Kế hoạch cũ đã có đúng chuỗi đầu ra lớn: TOGAF/ArchiMate → BP
 |---|---|---|---|---|---|---|
 | 1. Architecture Vision + Baseline/Target | Vision, phạm vi, mục tiêu, KPI | Baseline/Target Business & Data | Gap Application & Technology | 05/11 | Có stakeholder, scope, constraint, FR/NFR, baseline–target–gap và work package; bao phủ COD, QR, vận chuyển, đổi/trả, đối soát | Đã làm, đã chuẩn hóa lại |
 | 2. ArchiMate | Motivation + Strategy + kiểm tra ID | Business + ánh xạ process/service/object | Application + Data + Technology + Implementation/Migration | 17/11 | 06 viewpoint có mục đích, stakeholder, phần tử và quan hệ đúng ngữ nghĩa; mỗi process được service ứng dụng phục vụ | Đã làm, đã đối chiếu slide |
-| 3. BPMN 2.0 | BPMN-01 Order orchestration: COD/QR, giữ chỗ, xuất kho | BPMN-02 giao thất bại, chuyển hoàn, đổi/trả, QC và hoàn tiền | BPMN-03 đối soát COD/QR và xử lý chênh lệch | 19/11 | 03 collaboration diagram; pool/lane, message flow, gateway, timer/message event; mô tả trigger, pre/post-condition, ngoại lệ và dữ liệu | Đã có đặc tả/nguồn Mermaid; cần xuất BPMN bằng công cụ vẽ |
+| 3. BPMN 2.0 | BPMN-01 Order orchestration: COD/QR, giữ chỗ, xuất kho | BPMN-02 giao thất bại, chuyển hoàn, đổi/trả, QC và hoàn tiền | BPMN-03 đối soát COD/QR và xử lý chênh lệch | 19/11 | 03 collaboration diagram; pool/lane, message flow, gateway, timer/message event; mô tả trigger, pre/post-condition, ngoại lệ và dữ liệu | Đã có đặc tả, ba nguồn BPMN 2.0 và bản Mermaid xem nhanh |
 | 4. ADR | ADR-01 modular monolith | ADR-02 reservation + inventory ledger | ADR-03 idempotent webhook/outbox; cả nhóm chốt ADR-04 đối soát | 21/11 | Mỗi ADR có context, decision drivers, options, decision, consequences và trace tới NFR/risk | Đã soạn 04 ADR |
 | 5. Kiểm chứng | Risk register 08 rủi ro | Quality scenario và thử nghiệm bất thường | Traceability toàn bộ yêu cầu, rà soát tính nhất quán trạng thái | 23/11 | Có owner/trigger/đối sách; test có dữ liệu vào và expected result; không còn ID mồ côi | Đã soạn; cần chạy proof khi có prototype |
 | 6. Prototype minh họa | OpenAPI, dữ liệu và mã lỗi | Mock UI cho đơn, kho, đối soát, đổi/trả | Chạy E2E happy path QR và exception COD giao thất bại/hoàn | 29/11 | API contract; tối thiểu 05 màn hình; dữ liệu demo; 02 kịch bản có bằng chứng; không cần production deployment | Đã có đặc tả; chưa có chương trình chạy |
@@ -50,10 +50,10 @@ Không bắt đầu vẽ UI trước khi chốt trạng thái Order, Payment, Sh
 - `07_tu_dien_thuat_ngu.md`: giải thích thuật ngữ bằng ví dụ cửa hàng bán áo.
 - `00_ra_soat_va_quyet_dinh_sua.md`: phát hiện, mức độ và quyết định sửa.
 - `01_togaf_chuan_hoa.md`: bản TOGAF dùng cho báo cáo.
-- `02_archimate_chuan_hoa.md`: catalog/viewpoint ArchiMate dùng cho báo cáo.
-- `03_bpmn.md`: ba quy trình BPMN và đặc tả.
+- [02 — ArchiMate](02_archimate_chuan_hoa/02_archimate_chuan_hoa.md) và [giải thích phần Technology](02_archimate_chuan_hoa/giai_thich_archimate_technology.md).
+- [03 — BPMN](03_bpmn/03_bpmn.md) gồm đặc tả ba quy trình và liên kết đến hướng dẫn vẽ Draw.io cùng thư mục.
 - `04_adr.md`: bốn quyết định kiến trúc.
-- `05_kiem_chung.md`: rủi ro, quality scenario, test và traceability.
+- [05 — Kiểm chứng](05_kiem_chung/05_kiem_chung.md) và [giải thích các cột, từng dòng và mã truy vết](05_kiem_chung/giai_thich_05_kiem_chung.md).
 - `06_prototype.md`: phạm vi prototype, API, UI và kịch bản demo.
 - `08_doi_chieu_slide_va_de_bai.md`: ma trận đối chiếu slide, đề BTL và sản phẩm.
 - `09_slide_bao_ve.md`: nội dung 12 slide bảo vệ.

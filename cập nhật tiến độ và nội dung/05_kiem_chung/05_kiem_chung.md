@@ -1,5 +1,7 @@
 # Kiểm chứng kiến trúc
 
+Đọc [bản giải thích từng bảng và từng dòng](giai_thich_05_kiem_chung.md) để tra thuật ngữ, ký hiệu và ví dụ của từng mục.
+
 ## Cách đọc tài liệu kiểm chứng
 
 Thiết kế kiến trúc không chỉ cần “trông hợp lý” mà phải chỉ ra cách chứng minh. Tài liệu này có bốn phần:

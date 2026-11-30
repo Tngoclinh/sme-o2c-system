@@ -16,19 +16,21 @@ Tên tiếng Anh **Order-to-Cash (O2C)** có thể hiểu đơn giản là **“
 
 ## 2. Nên đọc theo thứ tự nào?
 
+Mỗi hạng mục trong [đề bài BTL](De_BTL_Kien_truc_HTTT_2026.pdf) được tra qua tài liệu Markdown chính tương ứng. Khi có tài liệu giải thích đi kèm, mở thư mục trùng tên file chính để xem cả hai.
+
 | Thứ tự | Tài liệu | Đọc để hiểu |
 |---:|---|---|
 | 1 | `07_tu_dien_thuat_ngu.md` | Các từ chuyên ngành xuất hiện trong bài |
 | 2 | `01_togaf_chuan_hoa.md` | Vì sao cần hệ thống, hệ thống phải làm gì và lộ trình xây dựng |
-| 3 | `02_archimate_chuan_hoa.md` | Các bộ phận nghiệp vụ, phần mềm và hạ tầng liên hệ với nhau ra sao |
-| 4 | `03_bpmn.md` | Từng quy trình chạy theo thứ tự nào và xử lý ngoại lệ thế nào |
+| 3 | [02 — ArchiMate](<cập nhật tiến độ và nội dung/02_archimate_chuan_hoa/02_archimate_chuan_hoa.md>) · [Giải thích Technology](<cập nhật tiến độ và nội dung/02_archimate_chuan_hoa/giai_thich_archimate_technology.md>) | Các bộ phận nghiệp vụ, phần mềm và hạ tầng liên hệ với nhau ra sao |
+| 4 | [03 — BPMN](<cập nhật tiến độ và nội dung/03_bpmn/03_bpmn.md>) | Thứ tự và ngoại lệ của từng quy trình. File chính dẫn tới ba hướng dẫn vẽ Draw.io cùng thư mục |
 | 5 | `04_adr.md` | Vì sao nhóm chọn phương án kiến trúc hiện tại |
-| 6 | `05_kiem_chung.md` | Làm cách nào chứng minh thiết kế hoạt động đúng |
+| 6 | [05 — Kiểm chứng](<cập nhật tiến độ và nội dung/05_kiem_chung/05_kiem_chung.md>) · [Giải thích từng bảng](<cập nhật tiến độ và nội dung/05_kiem_chung/giai_thich_05_kiem_chung.md>) | Cách đọc rủi ro, tình huống chất lượng, test và truy vết |
 | 7 | `06_prototype.md` | Bản thử nghiệm cần có màn hình, API và kịch bản demo nào |
 | 8 | `08_doi_chieu_slide_va_de_bai.md` | Từng yêu cầu trong slide/đề đã được đặt ở đâu và còn việc gì phải làm bằng công cụ vẽ |
 | 9 | `09_slide_bao_ve.md` | Kịch bản 12 slide để làm PowerPoint và phân vai bảo vệ |
 
-Thư mục `diagrams/` lưu nguồn Mermaid để review logic bằng Git. Trước khi nộp, nhóm cần bổ sung nguồn `.bpmn` và `.archimate` xuất từ công cụ đúng chuẩn như checklist trong tài liệu `08`.
+Thư mục `diagrams/` lưu ba tệp `.bpmn` có thể mở bằng công cụ BPMN 2.0, cùng bản Mermaid để xem nhanh. Checklist về nguồn ArchiMate và hình đưa vào báo cáo nằm trong tài liệu `08`.
 
 ## 3. Ba tình huống quan trọng nhất
 

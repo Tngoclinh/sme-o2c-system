@@ -10,7 +10,7 @@ Nói ngắn gọn, bản cũ đã có khung tốt nhưng mới làm kỹ phần 
 
 Hai tệp gốc đã chọn hướng kiến trúc hợp lý cho SME: modular monolith, cơ sở dữ liệu quan hệ, sổ tồn kho, adapter đơn vị vận chuyển, webhook và module đối soát. Tuy vậy, chúng **chưa thể coi là hoàn chỉnh theo phạm vi đề tài**. Hai bản nháp đầu vào được lưu riêng để tham khảo. [Bản nháp TOGAF](ban_nhap_dau_vao/togaf.md) · [Bản nháp ArchiMate](ban_nhap_dau_vao/archimate.md)
 
-Bản chuẩn hóa đi kèm sửa các điểm dưới đây. Hai tài liệu dùng để nộp là [TOGAF](01_togaf_chuan_hoa.md) và [ArchiMate](02_archimate_chuan_hoa.md).
+Bản chuẩn hóa đi kèm sửa các điểm dưới đây. Hai tài liệu dùng để nộp là [TOGAF](01_togaf_chuan_hoa.md) và [ArchiMate](02_archimate_chuan_hoa/02_archimate_chuan_hoa.md).
 
 ## 2. Phát hiện và quyết định sửa
 

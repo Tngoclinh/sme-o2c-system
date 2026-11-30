@@ -189,6 +189,8 @@ Danh mục đầy đủ, phân hệ chịu trách nhiệm, trạng thái và li�
 
 ## 4. Technology — Hạ tầng và vận hành
 
+Xem [giải thích các phần tử Technology](giai_thich_archimate_technology.md) để phân biệt Node, Device, System Software và Artifact bằng ví dụ của dự án.
+
 Góc nhìn này cho biết ứng dụng được triển khai ở đâu. Máy chủ là nơi chạy; PostgreSQL là phần mềm quản trị cơ sở dữ liệu; file cài đặt, file bảng kê và file sao lưu là các “hiện vật” cụ thể. Dịch vụ công nghệ là khả năng hạ tầng cung cấp, ví dụ lưu dữ liệu hoặc sao lưu–khôi phục.
 
 **Stakeholder:** IT/vận hành, bảo mật. **Concern:** triển khai, kết nối, bảo vệ và phục hồi. **Purpose:** thiết kế target.
@@ -271,7 +273,7 @@ Góc nhìn này là bản đồ triển khai. `Work Package` là một gói vi�
 
 | Plateau | Work Package | Deliverable | Gap đóng |
 |---|---|---|---|
-| Baseline | — | Hiện trạng bốn miền tại [TOGAF, mục 5](01_togaf_chuan_hoa.md#5-hiện-trạng-kiến-trúc-đích-và-khoảng-thiếu-baseline-target-gap) | — |
+| Baseline | — | Hiện trạng bốn miền tại [TOGAF, mục 5](../01_togaf_chuan_hoa.md#5-hiện-trạng-kiến-trúc-đích-và-khoảng-thiếu-baseline-target-gap) | — |
 | Giai đoạn 1 | WP-01 Chuẩn hóa dữ liệu và trạng thái | Từ điển dữ liệu, state model, RBAC, audit/correlation, nền tảng DB | GAP-D01, nền tảng GAP-D02 và GAP-T01 |
 | Giai đoạn 1 | WP-02 Order + Inventory | OMS, reservation, stock ledger, chọn COD/QR | GAP-B01, GAP-B02, GAP-A01, phần QR tại checkout của GAP-A03 |
 | Giai đoạn 2 | WP-03 Shipping + Returns | Adapter, webhook/outbox, failed delivery/RTO, nhận hoàn/QC/đổi trả | GAP-B03, GAP-A02 |
