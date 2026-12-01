@@ -1,52 +1,69 @@
 flowchart LR
-  subgraph C[Pool: Khách hàng]
-    C0((Bắt đầu)) --> C1[Nhập giỏ hàng, địa chỉ, COD/QR] --> C2[Gửi đơn]
-    C8[Quét QR] --> C9[Nhận xác nhận/tracking]
+  buyer["Khách hàng"]
+  qr["Ngân hàng/Đơn vị cung cấp thanh toán QR"]
+  carrier["Đơn vị vận chuyển"]
+  subgraph shop["Shop SME"]
+    n_start(("Đã nhận đơn"))
+    n_validate["Kiểm tra và ghi đơn"]
+    n_reserve["Kiểm tra và giữ hàng"]
+    n_stockOk{"Giữ hàng được?"}
+    n_noStock(("Đơn hết tồn"))
+    n_method{"Phương thức thanh toán?"}
+    n_expected["Ghi số COD dự kiến thu"]
+    n_requestQr["Yêu cầu tạo mã QR"]
+    n_gotQr(("Đã nhận mã QR"))
+    n_showQr["Hiển thị QR cho khách"]
+    n_waitQr{"Chờ thanh toán hoặc hết hạn"}
+    n_paid(("Đã xác nhận thanh toán QR"))
+    n_expired(("Hết hạn QR"))
+    n_cancel["Hủy đơn và giải phóng giữ chỗ"]
+    n_endExpired(("Đơn QR hết hạn"))
+    n_postQr["Ghi nhận đã thanh toán QR"]
+    n_confirm["Xác nhận đơn"]
+    n_pack["Lấy và đóng gói hàng"]
+    n_shipRequest["Gửi yêu cầu tạo vận đơn"]
+    n_tracking(("Đã nhận mã vận đơn"))
+    n_handover["Bàn giao kiện và ghi xuất kho"]
+    n_delivery(("Đã nhận kết quả giao"))
+    n_deliveryOk{"Giao thành công?"}
+    n_recordGood["Ghi đã giao và COD đã thu"]
+    n_endGood(("Đơn đã giao"))
+    n_recordBad["Ghi lần giao thất bại"]
+    n_endBad(("Chuyển BPMN-02"))
+    n_start --> n_validate
+    n_validate --> n_reserve
+    n_reserve --> n_stockOk
+    n_stockOk -->|Có| n_method
+    n_stockOk -->|Không| n_noStock
+    n_method -->|COD| n_expected
+    n_method -->|QR| n_requestQr
+    n_expected --> n_confirm
+    n_requestQr --> n_gotQr
+    n_gotQr --> n_showQr
+    n_showQr --> n_waitQr
+    n_waitQr --> n_paid
+    n_waitQr --> n_expired
+    n_paid --> n_postQr
+    n_postQr --> n_confirm
+    n_expired --> n_cancel
+    n_cancel --> n_endExpired
+    n_confirm --> n_pack
+    n_pack --> n_shipRequest
+    n_shipRequest --> n_tracking
+    n_tracking --> n_handover
+    n_handover --> n_delivery
+    n_delivery --> n_deliveryOk
+    n_deliveryOk -->|Có| n_recordGood
+    n_deliveryOk -->|Không| n_recordBad
+    n_recordGood --> n_endGood
+    n_recordBad --> n_endBad
   end
-  subgraph S[Pool: SME O2C]
-    S1[Validate đơn; tính item + phí giao khách trả] --> G1{Đủ tồn?}
-    G1 -- Không --> Sx[Hủy đơn / báo hết hàng]
-    G1 -- Có --> S2[Atomic reservation]
-    S2 --> G2{Phương thức?}
-    G2 -- COD --> S3[Tạo COD receivable = grand total]
-    G2 -- QR --> S4[Yêu cầu Đơn vị QR tạo intent = grand total]
-    S4a[Nhận QR payload]
-    S5[Catch message: payment.paid] --> S6[Confirm Order]
-    S4 -. timer hết hạn .-> S7[Expire intent; release reservation]
-    S3 --> S6
-    S6 --> S8[Pick & pack] --> S9[Commit stock / tạo shipment] --> S10[Outbox tạo vận đơn: COD=grand total; QR=0]
-    S11[Nhận mã vận đơn] --> S12[Chờ kết quả giao]
-    S13[Ghi nhận đã giao và số COD ĐVVC báo thu] --> Se((Đã giao))
-    S14[Ghi nhận giao thất bại] --> Sf((Sang BPMN-02))
-  end
-  subgraph P[Pool: Ngân hàng/Đơn vị cung cấp QR]
-    P1[Tạo và quản lý mã QR]
-    P3[Xử lý thanh toán] --> P2[Callback có chữ ký và mã tham chiếu]
-  end
-  subgraph L[Pool: ĐVVC]
-    L1[Nhận yêu cầu tạo vận đơn] --> L2[Trả mã vận đơn] --> L3[Bàn giao cho shipper đi giao]
-    L3 --> L4{Giao thành công?}
-    L4 -- Không --> L5[Báo lần giao thất bại]
-    L4 -- Có --> L6{Vận đơn có COD?}
-    L6 -- Có --> L7[Shipper thu đúng COD thay mặt ĐVVC] --> L8[ĐVVC ghi nhận khoản đã thu]
-    L6 -- Không --> L9[Báo đã giao, không thu thêm]
-    L8 --> L10[Báo đã giao và số COD đã thu]
-  end
-  C2 -. Order message .-> S1
-  S4 -. Create intent request .-> P1
-  P1 -. QR payload .-> S4a
-  S4a -. Hiển thị QR .-> C8
-  C8 -. Yêu cầu thanh toán .-> P3
-  P2 -. Payment callback .-> S5
-  Sx -. Out-of-stock .-> C9
-  S7 -. Payment expired .-> C9
-  S10 -. Create shipment .-> L1
-  L2 -. Shipment response .-> S11
-  S11 -. Gửi mã vận đơn .-> C9
-  L7 -. Thu tiền khi giao .-> C10[Khách trả đúng số COD trên vận đơn]
-  L10 -. Kết quả giao và thu hộ .-> S13
-  L9 -. Kết quả giao QR .-> S13
-  L5 -. Lý do giao thất bại .-> S14
-  S12 --> S13
-  S12 --> S14
+  buyer -.->|Đơn hàng| n_start
+  n_requestQr -.->|Yêu cầu tạo QR| qr
+  qr -.->|Mã QR và tham chiếu| n_gotQr
+  n_showQr -.->|Mã QR cho khách| buyer
+  qr -.->|Kết quả thanh toán QR| n_paid
+  n_shipRequest -.->|Yêu cầu vận đơn và số COD| carrier
+  carrier -.->|Mã vận đơn| n_tracking
+  carrier -.->|Kết quả giao và số COD| n_delivery
 
