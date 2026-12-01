@@ -120,6 +120,64 @@ Business Flow tiền được tách rõ: với COD, khách trả cho shipper thu
 
 Business Event `Order submitted` triggers P1; `Payment confirmed/COD accepted` triggers P2; `Parcel handed over` triggers P4; `Delivery failed/Return requested` triggers P5 theo biến thể; `Statement received` triggers P6. Flow ghi nhãn `order`, `parcel`, `payment`, `statement`, không dùng flow không nhãn.
 
+### 2.3 Sơ đồ chi tiết các tiến trình P1–P6
+
+Mỗi sơ đồ dùng góc nhìn *Business Process Cooperation* trong ArchiMate 3.2. **Assignment** gán vai trò thực hiện, **Realization** nối tiến trình với dịch vụ được cung cấp, **Triggering** nối các bước và sự kiện, còn **Access** chỉ việc đọc hoặc ghi đối tượng nghiệp vụ. Nút tròn rỗng là **OR Junction**, dùng cho các nhánh điều kiện như COD/QR hoặc nhập lại/cách ly.
+
+<details>
+<summary>P1 — Tiếp nhận và xác nhận đơn (AM30)</summary>
+
+Kiểm thông tin, tính tổng tiền và xác nhận đơn khi đã giữ hàng và đáp ứng điều kiện thanh toán.
+
+![AM30 — P1 Tiếp nhận và xác nhận đơn](so_do/02_business/AM30.png)
+
+</details>
+
+<details>
+<summary>P2 — Giữ chỗ và xuất hàng (AM31)</summary>
+
+Giữ hàng, xử lý hết tồn hoặc hủy trước xuất, chuẩn bị kiện và ghi xuất kho khi bàn giao.
+
+![AM31 — P2 Giữ chỗ và xuất hàng](so_do/02_business/AM31.png)
+
+</details>
+
+<details>
+<summary>P3 — Thu hoặc xác nhận tiền (AM32)</summary>
+
+Ghi COD dự kiến và thực thu. Với QR, xác nhận đúng mã và số tiền hoặc hủy khi hết hạn.
+
+![AM32 — P3 Thu hoặc xác nhận tiền](so_do/02_business/AM32.png)
+
+</details>
+
+<details>
+<summary>P4 — Giao và xử lý thất bại (AM33)</summary>
+
+Ghi kết quả từng lần giao. Khi giao thất bại, kiểm tra số lượt để giao lại hoặc chuyển hoàn.
+
+![AM33 — P4 Giao và xử lý thất bại](so_do/02_business/AM33.png)
+
+</details>
+
+<details>
+<summary>P5 — Đổi/trả và kiểm chất lượng (AM34)</summary>
+
+Nhận kiện chuyển hoàn hoặc kiện theo RMA. Nhập lại khi QC đạt, cách ly khi QC lỗi và xử lý đổi/hoàn theo phê duyệt.
+
+![AM34 — P5 Đổi/trả và kiểm chất lượng](so_do/02_business/AM34.png)
+
+</details>
+
+<details>
+<summary>P6 — Đối soát và đóng kỳ (AM35)</summary>
+
+Đối chiếu COD ba nguồn và QR theo tham chiếu, xử lý khoản lệch và thanh toán riêng hóa đơn phí vận chuyển.
+
+![AM35 — P6 Đối soát và đóng kỳ](so_do/02_business/AM35.png)
+
+</details>
+
 ## 3. Application — Ứng dụng hỗ trợ nghiệp vụ
 
 Góc nhìn này trả lời “phần mềm nào hỗ trợ quy trình nào”. `Component` có thể hiểu là phân hệ phần mềm; `Function` là logic bên trong; `Application Service` là chức năng mà phân hệ cung cấp cho phần khác sử dụng.

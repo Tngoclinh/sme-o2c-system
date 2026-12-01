@@ -24,6 +24,12 @@ Các sơ đồ AM06–AM08 là góc nhìn nghiệp vụ ArchiMate. Đặc tả q
 | [AM08 – Đối soát tiền và hóa đơn vận chuyển](02_business/AM08.png) | Chapter 3, trang 26–30 · ArchiMate §2 · BPMN-01–03 |
 | [AM09 – Sản phẩm, giao diện và chứng từ nghiệp vụ](02_business/AM09.png) | Chapter 3, trang 12, 21–22, 25, 32–33 · ArchiMate §2 · BPMN-01–03 |
 | [AM24 – Hành trình khách hàng và kênh phục vụ](02_business/AM24.png) | Chapter 3 — Business Architecture, trang 24–26 và 31 · Chapter 9 trang 9–10 |
+| [AM30 – P1 Tiếp nhận và xác nhận đơn](02_business/AM30.png) | ArchiMate §2.3 · BPMN-01 |
+| [AM31 – P2 Giữ chỗ và xuất hàng](02_business/AM31.png) | ArchiMate §2.3 · BPMN-01 |
+| [AM32 – P3 Thu hoặc xác nhận tiền](02_business/AM32.png) | ArchiMate §2.3 · BPMN-01 |
+| [AM33 – P4 Giao và xử lý thất bại](02_business/AM33.png) | ArchiMate §2.3 · BPMN-01/02 |
+| [AM34 – P5 Đổi/trả và kiểm chất lượng](02_business/AM34.png) | ArchiMate §2.3 · BPMN-02 |
+| [AM35 – P6 Đối soát và đóng kỳ](02_business/AM35.png) | ArchiMate §2.3 · BPMN-03 |
 
 ## 03 Application
 

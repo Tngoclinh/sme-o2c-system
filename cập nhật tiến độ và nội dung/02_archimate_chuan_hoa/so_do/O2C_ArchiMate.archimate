@@ -98,6 +98,58 @@
     <element xsi:type="archimate:BusinessInterface" name="Trang tra cứu trạng thái" id="id-7c365fe691fb52f4a58dd246cd46b8c3"/>
     <element xsi:type="archimate:BusinessInterface" name="Kênh CSKH đổi/trả" id="id-0f51c98dd34b5ad8a5befad3c804ed67"/>
     <element xsi:type="archimate:BusinessRole" name="Kế toán nhập chứng từ" id="id-1a29ec70a7b45da6b1c2861ca4f3500a"/>
+    <element id="id-f74e6a30849458879b241a5c68873008" name="Đã gửi đơn và chọn COD hoặc QR" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-06823eb9ffc05b4b8c4682b7f487cf63" name="Kiểm tra thông tin đơn và tính tổng tiền" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-b51eb6f5973459abbd72017787c1a615" name="Ghi đơn và phương thức thanh toán" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-25f18a6924415efa965f55008b734838" name="Có đơn hợp lệ để giữ hàng và xử lý tiền" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-450a7dd7d39d5805bc2093757cf5b9bb" name="Đã giữ hàng; COD hợp lệ hoặc QR đã xác nhận" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-4f4ba1ec04265526a1d131eec37a43fc" name="Xác nhận đơn và thông báo cho khách" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-bfec13bf8a0359688b7510125d86f914" name="Đơn đã được xác nhận" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-f63b1f3a89d8568cbd87835d4d4c4e72" name="Chỉ dẫn thanh toán" xsi:type="archimate:BusinessObject"/>
+    <element id="id-e01a0d6a9f1852aba424ca12161b7557" name="Đã có đơn hợp lệ" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-0d37ad94c7e25607992c9a394c47614d" name="Đã giữ đủ hàng" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-90c43e9712c259bfb4a9565d9ccbc447" name="Không giữ đủ hàng" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-2dc59cbb014e5e11bce3ae3462fb0706" name="Dừng xử lý đơn hết tồn" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-0e99943704b2532bbd201dbc04b13699" name="Đơn đã xác nhận và còn giữ chỗ" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-c83211e1a4155d80baf3afe235a67f9f" name="Lấy và đóng gói theo phiếu giữ chỗ" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-ee4d938b9ce756619b7c34e3bd0d9bdf" name="Yêu cầu và nhận mã vận đơn" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-50ccbcb0f8d05a3fb4ac1c14c293afc1" name="Bàn giao kiện và ghi xuất kho" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-a89eada865435e0f83752d6c7e11ea37" name="Đơn bị hủy trước xuất" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-18e2e3603bc65566932f973a4a3f36b1" name="Giải phóng giữ chỗ" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-faa87b68141756c0b94f5e4d6e47d39e" name="Phiếu giữ hàng" xsi:type="archimate:BusinessObject"/>
+    <element id="id-24757012a75c570f960444cd6bac8dfd" name="Sổ tồn kho" xsi:type="archimate:BusinessObject"/>
+    <element id="id-df9b87cbafe0520abeb58983c4d2dd7b" name="Đã chọn phương thức và giữ hàng" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-499d09bc7c6d5dc9a8cce01e6682b585" name="Đơn COD đã giao thành công" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-c42d93037bc852cc9a8af67512b31e88" name="Ghi số COD ĐVVC đã thu" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-3133a266e91753c2a3409fd99ba6e8af" name="Ghi nhận đã thanh toán QR" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-2eb04e0e9c5453189dacf75b996ccea3" name="Đã trả QR, COD vận đơn bằng 0" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-0c99a539ead65f8db03e384f9cc32777" name="QR hết hạn trước xác nhận" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-58684787495f599a9f30d2e4acdf0865" name="Hủy đơn và giải phóng hàng giữ" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-fef962db677e52ab90965c3e23b4e8ed" name="Mã tham chiếu QR" xsi:type="archimate:BusinessObject"/>
+    <element id="id-4e28581433215a1a97ab270103d4b3db" name="Giao kiện và gửi kết quả theo lần giao" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-a016991c395d5191b3a551c2849330d0" name="Ghi kết quả và khử trùng theo mã sự kiện" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-53c70ba218b05c4eaca88a62e2407785" name="Kiểm tra lý do và số lượt giao còn lại" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-3a03c3124a015a92b86b4fef8c292e09" name="Kiện chuyển hoàn đã về kho" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-08348b1367fe548db203ea4eaf6348be" name="Đã nhận yêu cầu đổi/trả sau giao" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-39ad14d46bee5bf395f03568c849d775" name="Xét điều kiện đổi/trả" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-6ecbea6a58e75e4698b4354f12eebf18" name="Yêu cầu đổi/trả bị từ chối" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-c1bda0f4c69656d98a3a7b417a5f36c4" name="Kiện theo RMA đã về kho" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-4cfdd5256b575926944ad33aeaf3841b" name="Đã chốt kiện chuyển hoàn sau QC" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-e392dea9154f58f1aecba4886fc1eaf4" name="Đã có QC và quyết định xử lý RMA được duyệt" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-e3b969e1750b5fe5b072813907b8312a" name="Hàng trả lại" xsi:type="archimate:BusinessObject"/>
+    <element id="id-3c92b1a5cb18582aa280f3dcd29eafd2" name="Kết quả kiểm chất lượng" xsi:type="archimate:BusinessObject"/>
+    <element id="id-9d8a1920836955e782def8f0b411f089" name="Đã nhận bảng kê COD tháng" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-4445e8f7e74152d5950405b6ae1b137a" name="So sơ bộ số phải thu và số đã thu" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-bca6bfccc8ad5e74b871dd897920a495" name="Đã ghi nhận tiền COD vào ngân hàng" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-bf09a77d9e125b80b9c24bc4b4d690e7" name="Đã nhận bảng kê QR" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-60b53ebf76ba51f3a53f08ad11f7ef78" name="Các nguồn tiền đã khớp" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-ac98e38614e75f8bb4407de086820706" name="Lệch tiền hoặc thiếu chứng từ khi đến hạn" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-fc2d4dbc7c7c5e42980d36ab33941ecf" name="Mở hồ sơ, điều tra và kiểm tra lại" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-f6c8250bf8095d61a2feead71056b50a" name="Sao kê tiền QR vào ngân hàng" xsi:type="archimate:BusinessObject"/>
+    <element id="id-6e60490f6b09595c8b10e1fde93a4335" name="Đã nhận hóa đơn phí ĐVVC" xsi:type="archimate:BusinessEvent"/>
+    <element id="id-1b95861802ae5d84a57bc52f7a8ccb28" name="Hóa đơn phí ĐVVC" xsi:type="archimate:BusinessObject"/>
+    <element id="id-b3f41eec2c395186a272987d20c1ff98" name="ĐVVC chuyển đủ COD đã thu" xsi:type="archimate:BusinessProcess"/>
+    <element id="id-07de225ec68f5db2b646fb5b3bb419ae" name="Đã ghi riêng khoản phí vận chuyển" xsi:type="archimate:BusinessEvent"/>
   </folder>
   <folder name="Application" id="id-1012aeae383b5d179c81a08458fe90e5" type="application">
     <element xsi:type="archimate:ApplicationComponent" name="Storefront / Backoffice" id="id-4d3bf1005a8c55199fadd743b256182b"/>
@@ -334,7 +386,20 @@
     <element xsi:type="archimate:Gap" name="GAP-A03 QR, đối soát, báo cáo" id="id-cef9b47c812059f49f8f5a3f238505dd"/>
     <element xsi:type="archimate:Gap" name="GAP-T01 Runtime, DB và kiểm soát vận hành" id="id-b94dd87f1e2a5faba8ded6d12c09e5a4"/>
   </folder>
-  <folder name="Other" id="id-16076b4db87859d28b45e6488a6051ef" type="other"/>
+  <folder name="Other" id="id-16076b4db87859d28b45e6488a6051ef" type="other">
+    <element id="id-da823456b002576b98e2e4c6f286e05c" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-9bb4ef73396155fdb02456ffa41a391e" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-35dec5cb490554bc82917ef9770afa6e" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-29a29a766aa55e4f92ac9096af65d190" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-2972b8b072d95a55b1f8d2886fc42ced" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-546e2554a2ea571e88870eb25260d305" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-7c7a983572ea57b6b6b41a9609cb5964" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-db83ec0749ff5afa829cd21829e3b1e3" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-c2c5e87b0efa5668b3a20ed72a58bdf7" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-b85c03b8eccd5380a9be30d0bbb5563d" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-484ec5ac048455d5bbf4c3690e64098a" type="or" xsi:type="archimate:Junction"/>
+    <element id="id-8d7c1ac5f9a85b85aa14d6ecfa7bed0d" type="or" xsi:type="archimate:Junction"/>
+  </folder>
   <folder name="Relations" id="id-282079a7fd8a59b39aac6a2b306ffe61" type="relations">
     <element xsi:type="archimate:AssociationRelationship" id="id-ed37b0f9da215a0894c59a8ee9c546d4" source="id-4d07c31311ff576683cbb49d83afdf0d" target="id-bf50f0595c865026bf65c517541acb0e"/>
     <element xsi:type="archimate:InfluenceRelationship" id="id-bda2e78e8032513cb8ee12ef5f6c2768" source="id-bf50f0595c865026bf65c517541acb0e" target="id-7dd282f39da9574d8823b0a4687364ad"/>
@@ -717,6 +782,154 @@
     <element xsi:type="archimate:RealizationRelationship" id="id-db384e2489e1599c8ad83e0d28b67c0e" source="id-4ef7fd77a3ac521dac5d73aff163c0f1" target="id-8b7a2647cf6951ffb8e87f4985c11eaf"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-ce05ae79bc6650e98bc9a9824b640305" source="id-404dc6bbe1005882a5df5ef92be5208e" target="id-6a5016da5b48589c9fb6279a2a6afbdd"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-4c2c5b52157a5c4fa413756e6ca45ca5" source="id-37a11694b3c55949b3c44ec926e28df2" target="id-404dc6bbe1005882a5df5ef92be5208e"/>
+    <element id="id-5deb920a90045127852b86c9a230aecd" source="id-91b0114f1dd65382a1e5db06c7e2ee38" target="id-a2073a397c02555aa88739b93d80f82b" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-fad45ed461b55961a90603c98c97944e" source="id-91b0114f1dd65382a1e5db06c7e2ee38" target="id-06823eb9ffc05b4b8c4682b7f487cf63" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-3cf9215085fc51698d182951275de17f" source="id-91b0114f1dd65382a1e5db06c7e2ee38" target="id-b51eb6f5973459abbd72017787c1a615" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-8e70cf09b9e55d71aa4419dafa950c47" source="id-91b0114f1dd65382a1e5db06c7e2ee38" target="id-4f4ba1ec04265526a1d131eec37a43fc" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-a2c90a0d126f5cf495b8611b73892848" source="id-a2073a397c02555aa88739b93d80f82b" target="id-f74e6a30849458879b241a5c68873008" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-fce39e45fadb5a22a8a9d3e7cbe5e5c5" source="id-f74e6a30849458879b241a5c68873008" target="id-06823eb9ffc05b4b8c4682b7f487cf63" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-27077e49124c5003b6cd6858d61832ac" source="id-06823eb9ffc05b4b8c4682b7f487cf63" target="id-b51eb6f5973459abbd72017787c1a615" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-62596836769d575a9af66b42226547a7" source="id-b51eb6f5973459abbd72017787c1a615" target="id-25f18a6924415efa965f55008b734838" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-25450123434051b69a8b2d2680cfb7e0" source="id-450a7dd7d39d5805bc2093757cf5b9bb" target="id-4f4ba1ec04265526a1d131eec37a43fc" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-3af9a8911b3759ec896c72187a5746ed" source="id-4f4ba1ec04265526a1d131eec37a43fc" target="id-bfec13bf8a0359688b7510125d86f914" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-94ea6f21e41c54de907f3cb565bbdb15" source="id-4f7c270083805919a11d649fdab12756" target="id-a2073a397c02555aa88739b93d80f82b" xsi:type="archimate:AssignmentRelationship"/>
+    <element id="id-2086720ededb5605bc950947ceef7ba4" source="id-06823eb9ffc05b4b8c4682b7f487cf63" target="id-563608aa88295d6a8cc5ad489406b53f" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-74b290f7d46751e9b0ee046cf29c8c7a" source="id-b51eb6f5973459abbd72017787c1a615" target="id-4084826f54905904a752c420fe3d0829" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-d289342d24c156f0b7c30757d5837dda" source="id-b51eb6f5973459abbd72017787c1a615" target="id-f63b1f3a89d8568cbd87835d4d4c4e72" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-86c4bdf3ef5e5bc9895bab98ed563a5e" source="id-4f4ba1ec04265526a1d131eec37a43fc" target="id-4084826f54905904a752c420fe3d0829" accessType="3" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-9e6f9072aaf55c649b9ba84a7cb3ebe8" source="id-7bed2b74952f520782ec22fb1c701b8a" target="id-08ab0d3082f558a2bc624fa5a4c7de19" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-9690f3b9770e587db7a4d5d11407f4f2" source="id-7bed2b74952f520782ec22fb1c701b8a" target="id-2dc59cbb014e5e11bce3ae3462fb0706" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-531db5a626715478bbe99d0d4b88d1f1" source="id-7bed2b74952f520782ec22fb1c701b8a" target="id-c83211e1a4155d80baf3afe235a67f9f" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-3b740ffcbe9052029f6bb70805271194" source="id-7bed2b74952f520782ec22fb1c701b8a" target="id-ee4d938b9ce756619b7c34e3bd0d9bdf" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-80ddae29b5d1541fb3368b41d5b63887" source="id-7bed2b74952f520782ec22fb1c701b8a" target="id-50ccbcb0f8d05a3fb4ac1c14c293afc1" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-2c0cb69ea29f5ac893969d28c8da5dac" source="id-7bed2b74952f520782ec22fb1c701b8a" target="id-18e2e3603bc65566932f973a4a3f36b1" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-fca7fe638ecd5b85bd0689def4adcb8b" source="id-e01a0d6a9f1852aba424ca12161b7557" target="id-08ab0d3082f558a2bc624fa5a4c7de19" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-8fe142512f34580b9289ce37b08e4a18" source="id-08ab0d3082f558a2bc624fa5a4c7de19" target="id-da823456b002576b98e2e4c6f286e05c" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-ec773f6148ca579d8e1ea31231273388" source="id-da823456b002576b98e2e4c6f286e05c" target="id-0d37ad94c7e25607992c9a394c47614d" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-f66f3883ecbb520b9967b42bf8c914bd" source="id-da823456b002576b98e2e4c6f286e05c" target="id-90c43e9712c259bfb4a9565d9ccbc447" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-350aa9e56bee524793f3fdd9ba953172" source="id-90c43e9712c259bfb4a9565d9ccbc447" target="id-2dc59cbb014e5e11bce3ae3462fb0706" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-fb1bc6589cd75ff98f65a10de23cf145" source="id-0e99943704b2532bbd201dbc04b13699" target="id-c83211e1a4155d80baf3afe235a67f9f" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-658e095fc7775f30aca22084662fba38" source="id-c83211e1a4155d80baf3afe235a67f9f" target="id-ee4d938b9ce756619b7c34e3bd0d9bdf" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-eb9653838d2b56f795c2819d633852ae" source="id-ee4d938b9ce756619b7c34e3bd0d9bdf" target="id-50ccbcb0f8d05a3fb4ac1c14c293afc1" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-1bc6b18b75715d61bfa0f0ad23817dba" source="id-50ccbcb0f8d05a3fb4ac1c14c293afc1" target="id-97dbd0f8630a55c799b9259f4278ad33" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-689c67e6874257cc88f4dc75dab5c0aa" source="id-a89eada865435e0f83752d6c7e11ea37" target="id-18e2e3603bc65566932f973a4a3f36b1" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-d95d9d5807ce5f7a9e1d4f8cc888fb51" source="id-08ab0d3082f558a2bc624fa5a4c7de19" target="id-faa87b68141756c0b94f5e4d6e47d39e" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-4c9ffff8719a5a889340768dd5d7bffd" source="id-08ab0d3082f558a2bc624fa5a4c7de19" target="id-24757012a75c570f960444cd6bac8dfd" accessType="3" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-b6f3d297404b5d7c823f397f98568ccc" source="id-c83211e1a4155d80baf3afe235a67f9f" target="id-4084826f54905904a752c420fe3d0829" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-948c2dac1c675058a53359c63853fafb" source="id-50ccbcb0f8d05a3fb4ac1c14c293afc1" target="id-faa87b68141756c0b94f5e4d6e47d39e" accessType="3" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-2b70194da28550908099386477b0665e" source="id-50ccbcb0f8d05a3fb4ac1c14c293afc1" target="id-24757012a75c570f960444cd6bac8dfd" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-9f71fb88702e50949c91a5a02196e54b" source="id-18e2e3603bc65566932f973a4a3f36b1" target="id-faa87b68141756c0b94f5e4d6e47d39e" accessType="3" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-c9815ec27260509e96039335bfcb9db2" source="id-18e2e3603bc65566932f973a4a3f36b1" target="id-24757012a75c570f960444cd6bac8dfd" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-b350029212105518a2ba5bedeefb2989" source="id-011c59188e625721917e269a0cb0d331" target="id-29765917e3fd5fb187089a2cc9ad5702" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-cec79a3fb0d25a639b985970ddaf5a4c" source="id-011c59188e625721917e269a0cb0d331" target="id-8e7d507f135a52e9b2c323a12b86f46d" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-94273ac486e75fa8aa541a340b809426" source="id-011c59188e625721917e269a0cb0d331" target="id-c42d93037bc852cc9a8af67512b31e88" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-38756f97fd305893a9113746e95c6bd6" source="id-011c59188e625721917e269a0cb0d331" target="id-7c71becc39fa5a4e8a3cecdbc45e9267" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-a250fce0cfb85f3aafa6448d5f381cac" source="id-011c59188e625721917e269a0cb0d331" target="id-3133a266e91753c2a3409fd99ba6e8af" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-1311a8702981510783497c4bde741221" source="id-011c59188e625721917e269a0cb0d331" target="id-58684787495f599a9f30d2e4acdf0865" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-4e9fff90c8e05ca4b3227a78eb61a956" source="id-df9b87cbafe0520abeb58983c4d2dd7b" target="id-9bb4ef73396155fdb02456ffa41a391e" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-79e1d9f0c4725d58947f151a099a1bf9" source="id-9bb4ef73396155fdb02456ffa41a391e" target="id-29765917e3fd5fb187089a2cc9ad5702" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-a202bd56f3a95d6484bbd98607d68dce" source="id-9bb4ef73396155fdb02456ffa41a391e" target="id-7c71becc39fa5a4e8a3cecdbc45e9267" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-090cf3b21980503d9b735a8c40c2de69" source="id-7c71becc39fa5a4e8a3cecdbc45e9267" target="id-35dec5cb490554bc82917ef9770afa6e" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-091dfe776acc56198ad9b29fadb4ff49" source="id-35dec5cb490554bc82917ef9770afa6e" target="id-bfc43d4f525b54e6b3baff8b74766fc8" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-611a05cacde352e493a5b958d099dec3" source="id-bfc43d4f525b54e6b3baff8b74766fc8" target="id-3133a266e91753c2a3409fd99ba6e8af" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-f22ecad80e17570b99b56664b2120559" source="id-3133a266e91753c2a3409fd99ba6e8af" target="id-2eb04e0e9c5453189dacf75b996ccea3" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-49ce25ee081a500c87dbd9b0b5ce6253" source="id-35dec5cb490554bc82917ef9770afa6e" target="id-0c99a539ead65f8db03e384f9cc32777" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-efc4c7c8cd6c572284897cc65b13b5bf" source="id-0c99a539ead65f8db03e384f9cc32777" target="id-58684787495f599a9f30d2e4acdf0865" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-fa1ee6c834eb57de98fd80a3b58d7f34" source="id-499d09bc7c6d5dc9a8cce01e6682b585" target="id-8e7d507f135a52e9b2c323a12b86f46d" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-16b3657be0cc51c9b6a0e57420edc524" source="id-8e7d507f135a52e9b2c323a12b86f46d" target="id-c42d93037bc852cc9a8af67512b31e88" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-30800d3354575a0f8535e7cc4c09bddc" source="id-668fefef2b6550f48ca23eed996b8ac2" target="id-8e7d507f135a52e9b2c323a12b86f46d" xsi:type="archimate:AssignmentRelationship"/>
+    <element id="id-d0a1ca56a7ba53c4b60483ec07ec5d96" source="id-45e66e3788065fb3a8532fbe2ded6dff" target="id-7c71becc39fa5a4e8a3cecdbc45e9267" xsi:type="archimate:AssignmentRelationship"/>
+    <element id="id-8e5b51d8e8c9535fa7d2dd6ded9f94db" source="id-29765917e3fd5fb187089a2cc9ad5702" target="id-ac0a19969fa45db196eded64acd7a843" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-e8c703ca1dc6503d9e5910fd2db3ea27" source="id-7c71becc39fa5a4e8a3cecdbc45e9267" target="id-fef962db677e52ab90965c3e23b4e8ed" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-af3cedc7414154a0bf6b0678bdd624ca" source="id-3133a266e91753c2a3409fd99ba6e8af" target="id-fef962db677e52ab90965c3e23b4e8ed" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-904f43a656ca57a789940b0f8856d68a" source="id-3133a266e91753c2a3409fd99ba6e8af" target="id-aff347cd884a5879a659f2a6db4053d8" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-1a874ba5581052bb90973dd58192c010" source="id-c42d93037bc852cc9a8af67512b31e88" target="id-ac0a19969fa45db196eded64acd7a843" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-00e80ad08b26538b80f38ac2772b4d04" source="id-c42d93037bc852cc9a8af67512b31e88" target="id-aff347cd884a5879a659f2a6db4053d8" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-c7e96750e3005e51ba38136b9435a6a1" source="id-111868e8da355fca96877eb09c5f4a0e" target="id-4e28581433215a1a97ab270103d4b3db" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-6c4c29efdc2b56fe8a56925af24a4de5" source="id-111868e8da355fca96877eb09c5f4a0e" target="id-a016991c395d5191b3a551c2849330d0" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-0be1ab3288275cbdb9ca8e634ec3da33" source="id-111868e8da355fca96877eb09c5f4a0e" target="id-53c70ba218b05c4eaca88a62e2407785" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-d2740c5b4ad4531bb577afe8a54b4092" source="id-111868e8da355fca96877eb09c5f4a0e" target="id-05956d2c07265b88a393353fa46c33b1" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-6c89a329684152fba89615656a33c5e1" source="id-111868e8da355fca96877eb09c5f4a0e" target="id-88fb70be5c6f5b43ba4a1287ece73b0f" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-a15b2998d7285828b29855696d641904" source="id-97dbd0f8630a55c799b9259f4278ad33" target="id-4e28581433215a1a97ab270103d4b3db" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-d49fe3c8cdbe53b396a3973b2bcf0e00" source="id-4e28581433215a1a97ab270103d4b3db" target="id-a016991c395d5191b3a551c2849330d0" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-7654aae4bd545c028306d18aec461ccd" source="id-a016991c395d5191b3a551c2849330d0" target="id-29a29a766aa55e4f92ac9096af65d190" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-e0e2d34fe68552fe8d6e3d109fc527d5" source="id-29a29a766aa55e4f92ac9096af65d190" target="id-ad0f0e86e942524ea97d6a8a08f646b5" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-590042f521a45e32a80d177f91e97f69" source="id-29a29a766aa55e4f92ac9096af65d190" target="id-c24a8af69d095d05a001d72bae01a30b" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-b14709fc0ead5897b0e8c9a7b033b648" source="id-c24a8af69d095d05a001d72bae01a30b" target="id-53c70ba218b05c4eaca88a62e2407785" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-cab8c40ba74b5611a48be80abe7fff1c" source="id-53c70ba218b05c4eaca88a62e2407785" target="id-2972b8b072d95a55b1f8d2886fc42ced" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-2de5880f6ea65447900414e14ae43609" source="id-2972b8b072d95a55b1f8d2886fc42ced" target="id-05956d2c07265b88a393353fa46c33b1" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-b00aa1c99269512993c93bfec03f51ca" source="id-05956d2c07265b88a393353fa46c33b1" target="id-4e28581433215a1a97ab270103d4b3db" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-f7268af3d5f75817924ea8809f79cc25" source="id-2972b8b072d95a55b1f8d2886fc42ced" target="id-88fb70be5c6f5b43ba4a1287ece73b0f" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-330acb6f89095333b9e9ea565830116d" source="id-88fb70be5c6f5b43ba4a1287ece73b0f" target="id-3a03c3124a015a92b86b4fef8c292e09" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-268806f21f105b2bb7985dcd81d9c3e5" source="id-05eac9fb0d935070b12f42636507c9b4" target="id-53c70ba218b05c4eaca88a62e2407785" xsi:type="archimate:AssignmentRelationship"/>
+    <element id="id-011b8dcec2c85b298fdd0ee3ad1d2cd2" source="id-a016991c395d5191b3a551c2849330d0" target="id-633c672262ef5b5e84e3eb40553bc0ee" accessType="3" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-8953786d0fc75403acbc7dba128d45cc" source="id-a016991c395d5191b3a551c2849330d0" target="id-12158fa775c4545c8be932feb724434f" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-3064e88c3b2654a48e3f5fb1b3db99f2" source="id-53c70ba218b05c4eaca88a62e2407785" target="id-12158fa775c4545c8be932feb724434f" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-fe07ed0763a851af8a0178aa324ac62f" source="id-88fb70be5c6f5b43ba4a1287ece73b0f" target="id-633c672262ef5b5e84e3eb40553bc0ee" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-23ab00ffc5ef56de821ce628a7f78579" source="id-44063d7a313f52ae97a5fd34cbc28632" target="id-39ad14d46bee5bf395f03568c849d775" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-2547592a896059269a3aba223ec735ed" source="id-44063d7a313f52ae97a5fd34cbc28632" target="id-72de0b71e9255269a5d553838e36c794" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-17fccd24f15b56f1ad181711345f1d5a" source="id-44063d7a313f52ae97a5fd34cbc28632" target="id-f00dfc35194551f4b524c6428b8dcb35" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-dc1daadb271a5c619b3eb6cb35229860" source="id-44063d7a313f52ae97a5fd34cbc28632" target="id-30b97ac5a1715290bfc07b6d4fce4681" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-dd12231a4a8a5a0a80e97225b32dcd57" source="id-44063d7a313f52ae97a5fd34cbc28632" target="id-d58d0805c7425f1aaa7a574d7fb55e78" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-f604c5b99ba25f0188f3dfd6da9c40dc" source="id-44063d7a313f52ae97a5fd34cbc28632" target="id-c46cd85c4af8539899803e5dd71e0c98" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-1232db4b8b6f50a3969369d460e97de6" source="id-44063d7a313f52ae97a5fd34cbc28632" target="id-e107b0b0664d5807b3bec6a047eb78a0" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-b7fc7cb8dd66566ab62464ec9280cfa8" source="id-08348b1367fe548db203ea4eaf6348be" target="id-39ad14d46bee5bf395f03568c849d775" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-1693b5b12dba54229d5297773913653a" source="id-39ad14d46bee5bf395f03568c849d775" target="id-546e2554a2ea571e88870eb25260d305" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-62ec3d78be4c5072a1b4947a17bb687e" source="id-546e2554a2ea571e88870eb25260d305" target="id-72de0b71e9255269a5d553838e36c794" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-70420d3e11f659fab1caadfe3a27b060" source="id-72de0b71e9255269a5d553838e36c794" target="id-c1bda0f4c69656d98a3a7b417a5f36c4" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-1d5a01ae70d0523ca63d2b8900e3dd83" source="id-c1bda0f4c69656d98a3a7b417a5f36c4" target="id-7c7a983572ea57b6b6b41a9609cb5964" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-01e6f90b696752438fd20d1e1f0ec863" source="id-7c7a983572ea57b6b6b41a9609cb5964" target="id-f00dfc35194551f4b524c6428b8dcb35" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-8d9d3e3be5ed502abd7f7a8882bd471e" source="id-30b97ac5a1715290bfc07b6d4fce4681" target="id-db83ec0749ff5afa829cd21829e3b1e3" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-2d59429308615e5ea64038a659ca3788" source="id-db83ec0749ff5afa829cd21829e3b1e3" target="id-d58d0805c7425f1aaa7a574d7fb55e78" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-3c96d71bfbbe5c37bfb9b5f77e9da1c2" source="id-546e2554a2ea571e88870eb25260d305" target="id-6ecbea6a58e75e4698b4354f12eebf18" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-2badebc764565b65b391d038d426f3c3" source="id-3a03c3124a015a92b86b4fef8c292e09" target="id-7c7a983572ea57b6b6b41a9609cb5964" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-e383d682ac215ad9850c2fe603762e90" source="id-db83ec0749ff5afa829cd21829e3b1e3" target="id-c46cd85c4af8539899803e5dd71e0c98" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-99a6f81d094554878edbef4fca5954f8" source="id-d58d0805c7425f1aaa7a574d7fb55e78" target="id-c2c5e87b0efa5668b3a20ed72a58bdf7" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-0d458695ed505d1fbf6b3af45a732094" source="id-c2c5e87b0efa5668b3a20ed72a58bdf7" target="id-b85c03b8eccd5380a9be30d0bbb5563d" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-42785572823b572aa485c99b1c709669" source="id-b85c03b8eccd5380a9be30d0bbb5563d" target="id-4cfdd5256b575926944ad33aeaf3841b" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-b24a4f523f455f62b63a11e152d060b7" source="id-c46cd85c4af8539899803e5dd71e0c98" target="id-c2c5e87b0efa5668b3a20ed72a58bdf7" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-f3aeb83b9bd7568b8baf1f8079cacd9d" source="id-b85c03b8eccd5380a9be30d0bbb5563d" target="id-e392dea9154f58f1aecba4886fc1eaf4" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-d216ff3f74ec52fc83dd148e5abf3126" source="id-e392dea9154f58f1aecba4886fc1eaf4" target="id-e107b0b0664d5807b3bec6a047eb78a0" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-ed4e4b0133745720a64bb49d13191ddf" source="id-05eac9fb0d935070b12f42636507c9b4" target="id-72de0b71e9255269a5d553838e36c794" xsi:type="archimate:AssignmentRelationship"/>
+    <element id="id-8763f915d4b45e76b199df41aa6e21c6" source="id-72de0b71e9255269a5d553838e36c794" target="id-8e34f9316d885991aafdea3b3ea04243" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-974a3afc7264503cbb555dba709d4a9b" source="id-f00dfc35194551f4b524c6428b8dcb35" target="id-8e34f9316d885991aafdea3b3ea04243" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-778df0a359d35afc851567f338f8d287" source="id-f00dfc35194551f4b524c6428b8dcb35" target="id-e3b969e1750b5fe5b072813907b8312a" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-0008c87c0f045e9f9c250f383e78bdfe" source="id-30b97ac5a1715290bfc07b6d4fce4681" target="id-e3b969e1750b5fe5b072813907b8312a" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-984e0a3bc12658aaa69a5213cc516dfe" source="id-30b97ac5a1715290bfc07b6d4fce4681" target="id-3c92b1a5cb18582aa280f3dcd29eafd2" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-08dab059718f5ab091bac5f7e0eed7b7" source="id-d58d0805c7425f1aaa7a574d7fb55e78" target="id-24757012a75c570f960444cd6bac8dfd" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-cb943437b53658f389800cd41b651cba" source="id-c46cd85c4af8539899803e5dd71e0c98" target="id-24757012a75c570f960444cd6bac8dfd" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-bd52e80ff5d65c19b107c591e08e8118" source="id-e107b0b0664d5807b3bec6a047eb78a0" target="id-8e34f9316d885991aafdea3b3ea04243" accessType="3" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-6acd53b57015585f92bf2501eff902f0" source="id-e107b0b0664d5807b3bec6a047eb78a0" target="id-3c92b1a5cb18582aa280f3dcd29eafd2" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-a0c717c3b77f57d8bb05a00fdc4f844e" source="id-f7f611b86484573790c808cec3aba5ed" target="id-4445e8f7e74152d5950405b6ae1b137a" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-cf40169f6b565437a75ff5fb6da63386" source="id-f7f611b86484573790c808cec3aba5ed" target="id-1c83ccaf6e145a5cb1131e4fde4e88da" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-154ec78b96fd54d1a57ce7aa362246bc" source="id-f7f611b86484573790c808cec3aba5ed" target="id-8b7f796e3bd25e8697d6cd9953d8b766" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-e8011bb358e3557bb78599d27ad3d924" source="id-f7f611b86484573790c808cec3aba5ed" target="id-fc2d4dbc7c7c5e42980d36ab33941ecf" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-2316766d3f7257ba87e0ca150e74f27c" source="id-f7f611b86484573790c808cec3aba5ed" target="id-9cbca3fa95255c74b471a57e374181dd" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-d984508a6ceb5d13afb08bbef0a5d1e4" source="id-f7f611b86484573790c808cec3aba5ed" target="id-b3f41eec2c395186a272987d20c1ff98" xsi:type="archimate:CompositionRelationship"/>
+    <element id="id-5452fa7e7aa1588481e32e5edb485f6d" source="id-9d8a1920836955e782def8f0b411f089" target="id-4445e8f7e74152d5950405b6ae1b137a" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-c6961b67d5e5514e9017f1f0d475e2c4" source="id-4445e8f7e74152d5950405b6ae1b137a" target="id-b3f41eec2c395186a272987d20c1ff98" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-b0b24dcc1faf5050bc81c5301e1a6b31" source="id-b3f41eec2c395186a272987d20c1ff98" target="id-bca6bfccc8ad5e74b871dd897920a495" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-a007ec78c0955ae2b7674717853e639b" source="id-bca6bfccc8ad5e74b871dd897920a495" target="id-1c83ccaf6e145a5cb1131e4fde4e88da" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-52f98e69a8205be4bbc6cdb8f2d0bad6" source="id-1c83ccaf6e145a5cb1131e4fde4e88da" target="id-484ec5ac048455d5bbf4c3690e64098a" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-a04b81aaa94e5ea8900adde1f52f57bf" source="id-484ec5ac048455d5bbf4c3690e64098a" target="id-8d7c1ac5f9a85b85aa14d6ecfa7bed0d" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-61da2696238f5464ad261e305ac12102" source="id-8d7c1ac5f9a85b85aa14d6ecfa7bed0d" target="id-60b53ebf76ba51f3a53f08ad11f7ef78" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-fb0ae42bf20152a99242d4f76f6efe01" source="id-60b53ebf76ba51f3a53f08ad11f7ef78" target="id-daa1bb222a9e5a018eca52e2e09094be" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-fb315fa18972521090bf546d02cee941" source="id-bf09a77d9e125b80b9c24bc4b4d690e7" target="id-8b7f796e3bd25e8697d6cd9953d8b766" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-e6bdd3f9996257e1a2c9faa07e421f30" source="id-8b7f796e3bd25e8697d6cd9953d8b766" target="id-484ec5ac048455d5bbf4c3690e64098a" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-5fbbee894f1f595c941020e5ae93b40a" source="id-8d7c1ac5f9a85b85aa14d6ecfa7bed0d" target="id-ac98e38614e75f8bb4407de086820706" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-f3440069c1435535956e57e991b37ac4" source="id-ac98e38614e75f8bb4407de086820706" target="id-fc2d4dbc7c7c5e42980d36ab33941ecf" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-36979ed23cbd5811b5fde4ab8a8a34e6" source="id-6e60490f6b09595c8b10e1fde93a4335" target="id-9cbca3fa95255c74b471a57e374181dd" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-d9272f624c2f58e7892843ce8a911e4e" source="id-9cbca3fa95255c74b471a57e374181dd" target="id-07de225ec68f5db2b646fb5b3bb419ae" xsi:type="archimate:TriggeringRelationship"/>
+    <element id="id-6ac3687710b75f45871815bf10339510" source="id-4445e8f7e74152d5950405b6ae1b137a" target="id-ac0a19969fa45db196eded64acd7a843" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-00fccbb72c6b51609ed29d261d2539e6" source="id-4445e8f7e74152d5950405b6ae1b137a" target="id-6a5016da5b48589c9fb6279a2a6afbdd" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-16220676f219515a86c50ab20f133e26" source="id-1c83ccaf6e145a5cb1131e4fde4e88da" target="id-ac0a19969fa45db196eded64acd7a843" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-27fbbb344f0f564ab5283bd303a3d71f" source="id-1c83ccaf6e145a5cb1131e4fde4e88da" target="id-6a5016da5b48589c9fb6279a2a6afbdd" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-d0d7416f8d8e529b92634ca47f41dc9f" source="id-1c83ccaf6e145a5cb1131e4fde4e88da" target="id-9e92435a67ba5dc09e4138f620a61c17" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-6a68f94657db554f97f474313f04110e" source="id-8b7f796e3bd25e8697d6cd9953d8b766" target="id-f377e7d7e3495858b3225e6ca82cf7aa" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-5d68b17a3b715a1c9f11cb75ae67c897" source="id-8b7f796e3bd25e8697d6cd9953d8b766" target="id-aff347cd884a5879a659f2a6db4053d8" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-942cbbd39ce45638b1e7b2430bc8f261" source="id-8b7f796e3bd25e8697d6cd9953d8b766" target="id-f6c8250bf8095d61a2feead71056b50a" accessType="1" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-9b594d23356a55e4bead97b920895230" source="id-fc2d4dbc7c7c5e42980d36ab33941ecf" target="id-9c129fb9332a5c50a7ed4938792cdede" accessType="3" xsi:type="archimate:AccessRelationship"/>
+    <element id="id-79f4b6acfd1e54ffa3f23e785a96769f" source="id-9cbca3fa95255c74b471a57e374181dd" target="id-1b95861802ae5d84a57bc52f7a8ccb28" accessType="3" xsi:type="archimate:AccessRelationship"/>
   </folder>
   <folder name="Views" id="id-5eab59bff7df5de095de5d50d0df7546" type="diagrams">
     <folder name="01 Motivation và Strategy" id="id-5238f708f9c05495a446ddda642ffcef">
@@ -2043,6 +2256,877 @@ Giao diện phục vụ đặt đơn, vận hành và theo dõi. Bản thể hi�
         <documentation>Chapter 3 — Business Architecture, trang 24–26 và 31 · Chapter 9 trang 9–10
 
 Các điểm chạm phía khách đi cùng dịch vụ shop cung cấp. Khi phát sinh đổi/trả, khách liên hệ CSKH và được cập nhật kết quả.</documentation>
+      </element>
+      <element name="AM30 · P1 · Tiếp nhận và xác nhận đơn" id="id-0d70d9a5a9ae5f5bbc7e04a0ea660dc4" viewpoint="business_process_cooperation" xsi:type="archimate:ArchimateDiagramModel">
+        <child id="id-9c00c606ac9b5f3aaf047658571bced9" font="1|Segoe UI|14.0|1|WINDOWS|1|-19|0|0|0|700|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="22" width="1248" height="38"/>
+          <content>AM30  |  P1 · Tiếp nhận và xác nhận đơn</content>
+        </child>
+        <child id="id-0deaf95a2d155dd0a175f360f3164db1" archimateElement="id-05eac9fb0d935070b12f42636507c9b4" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="78" width="192" height="60"/>
+          <sourceConnection id="id-54d050e25f465c8ebb2f1a3387379d65" source="id-0deaf95a2d155dd0a175f360f3164db1" target="id-2f59e8afa9bc5102bcc8d444c670b9f2" archimateRelationship="id-a4fcfd76c7b25712bea9839a43d4305c" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-2f59e8afa9bc5102bcc8d444c670b9f2" archimateElement="id-91b0114f1dd65382a1e5db06c7e2ee38" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-54d050e25f465c8ebb2f1a3387379d65">
+          <bounds x="294" y="78" width="192" height="60"/>
+          <feature name="labelExpression" value="P1 Tiếp nhận và xác&#10;nhận đơn"/>
+          <sourceConnection id="id-91169ba85fb157ee9360ba1edad5124c" source="id-2f59e8afa9bc5102bcc8d444c670b9f2" target="id-7d442d3bf7855bb297481c8390d405b8" archimateRelationship="id-747a20b7634055cc9fae3b1d4362e9f6" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-7d442d3bf7855bb297481c8390d405b8" archimateElement="id-412900d4581d567d927907ed7d8f129d" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF0B0" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-91169ba85fb157ee9360ba1edad5124c">
+          <bounds x="558" y="78" width="192" height="60"/>
+        </child>
+        <child id="id-ec3db4692e3e53f8953516046719629e" archimateElement="id-4f7c270083805919a11d649fdab12756" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="822" y="78" width="192" height="60"/>
+          <sourceConnection id="id-8f758b2b59f35f06b7840904890166be" source="id-ec3db4692e3e53f8953516046719629e" target="id-ba9be01624715762a56b081762193de1" archimateRelationship="id-94ea6f21e41c54de907f3cb565bbdb15" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="684" endY="-126"/>
+            <bendpoint startX="-156" startY="0" endX="636" endY="-126"/>
+            <bendpoint startX="-156" startY="84" endX="636" endY="-42"/>
+            <bendpoint startX="-684" startY="84" endX="108" endY="-42"/>
+            <bendpoint startX="-684" startY="126" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-ba9be01624715762a56b081762193de1" archimateElement="id-a2073a397c02555aa88739b93d80f82b" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-8f758b2b59f35f06b7840904890166be">
+          <bounds x="30" y="204" width="192" height="60"/>
+          <sourceConnection id="id-be7355bb15955ae88aa52463d93da14e" source="id-ba9be01624715762a56b081762193de1" target="id-b23333b3d8c659a8ba1082744b1c1b9b" archimateRelationship="id-a2c90a0d126f5cf495b8611b73892848" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-b23333b3d8c659a8ba1082744b1c1b9b" archimateElement="id-f74e6a30849458879b241a5c68873008" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-be7355bb15955ae88aa52463d93da14e">
+          <bounds x="294" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã gửi đơn và chọn&#10;COD hoặc QR"/>
+          <sourceConnection id="id-a966bc6284d7527098b06533ad1743aa" source="id-b23333b3d8c659a8ba1082744b1c1b9b" target="id-afb797bbd66e56aaa77a2562a6088dff" archimateRelationship="id-fce39e45fadb5a22a8a9d3e7cbe5e5c5" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-afb797bbd66e56aaa77a2562a6088dff" archimateElement="id-06823eb9ffc05b4b8c4682b7f487cf63" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-a966bc6284d7527098b06533ad1743aa">
+          <bounds x="558" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Kiểm tra thông tin đơn&#10;và tính tổng tiền"/>
+          <sourceConnection id="id-ca333ce6432e557ebd1f5d6e9c7c17e2" source="id-afb797bbd66e56aaa77a2562a6088dff" target="id-de856427d4b556489fecebe2845bd41d" archimateRelationship="id-27077e49124c5003b6cd6858d61832ac" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-2c590d70bbb4575fb972a109857bb06c" source="id-afb797bbd66e56aaa77a2562a6088dff" target="id-347d701c11b05c569ad40a517c1a8d2b" archimateRelationship="id-2086720ededb5605bc950947ceef7ba4" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-216"/>
+            <bendpoint startX="-108" startY="216" endX="156" endY="0"/>
+            <bendpoint startX="-156" startY="216" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-de856427d4b556489fecebe2845bd41d" archimateElement="id-b51eb6f5973459abbd72017787c1a615" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-ca333ce6432e557ebd1f5d6e9c7c17e2">
+          <bounds x="822" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Ghi đơn và phương&#10;thức thanh toán"/>
+          <sourceConnection id="id-6c9578659fe0582cba0a71b9aef22700" source="id-de856427d4b556489fecebe2845bd41d" target="id-0e116e535c1451a5be818165d25abf3d" archimateRelationship="id-62596836769d575a9af66b42226547a7" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-074a0618908c5167a9f6d1da4fc6daf0" source="id-de856427d4b556489fecebe2845bd41d" target="id-51c5de65710259e98a2f748c4a8bb6e7" archimateRelationship="id-74b290f7d46751e9b0ee046cf29c8c7a" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-216"/>
+            <bendpoint startX="-108" startY="-6" endX="156" endY="-222"/>
+            <bendpoint startX="-156" startY="-6" endX="108" endY="-222"/>
+            <bendpoint startX="-156" startY="216" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-fa4ba8c38ea3531a967fe611de5a4f11" source="id-de856427d4b556489fecebe2845bd41d" target="id-ae2fa8bde6545e1db0852b3c5855ee43" archimateRelationship="id-d289342d24c156f0b7c30757d5837dda" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="-108" endY="-216"/>
+            <bendpoint startX="-108" startY="216" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-0e116e535c1451a5be818165d25abf3d" archimateElement="id-25f18a6924415efa965f55008b734838" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-6c9578659fe0582cba0a71b9aef22700">
+          <bounds x="1086" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Có đơn hợp lệ để giữ&#10;hàng và xử lý tiền"/>
+        </child>
+        <child id="id-d6a31b975b765f038642d4213a24d52a" archimateElement="id-450a7dd7d39d5805bc2093757cf5b9bb" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="558" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã giữ hàng; COD hợp&#10;lệ hoặc QR đã xác nhận"/>
+          <sourceConnection id="id-b28d0dd28be05db0a3abf2d487b2bad0" source="id-d6a31b975b765f038642d4213a24d52a" target="id-6e152a3a24ae5b809edce72c985f2223" archimateRelationship="id-25450123434051b69a8b2d2680cfb7e0" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-6e152a3a24ae5b809edce72c985f2223" archimateElement="id-4f4ba1ec04265526a1d131eec37a43fc" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-b28d0dd28be05db0a3abf2d487b2bad0">
+          <bounds x="822" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Xác nhận đơn và thông&#10;báo cho khách"/>
+          <sourceConnection id="id-6bd9822000de5443a787228536873570" source="id-6e152a3a24ae5b809edce72c985f2223" target="id-d9992c06708454c19ec2cdc8fce0ab48" archimateRelationship="id-3af9a8911b3759ec896c72187a5746ed" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-e0cc1ea21aca5101aab103f8a6b09c60" source="id-6e152a3a24ae5b809edce72c985f2223" target="id-51c5de65710259e98a2f748c4a8bb6e7" archimateRelationship="id-86c4bdf3ef5e5bc9895bab98ed563a5e" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-108"/>
+            <bendpoint startX="-114" startY="0" endX="150" endY="-108"/>
+            <bendpoint startX="-114" startY="108" endX="150" endY="0"/>
+            <bendpoint startX="-156" startY="108" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-d9992c06708454c19ec2cdc8fce0ab48" archimateElement="id-bfec13bf8a0359688b7510125d86f914" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-6bd9822000de5443a787228536873570">
+          <bounds x="1086" y="312" width="192" height="60"/>
+        </child>
+        <child id="id-347d701c11b05c569ad40a517c1a8d2b" archimateElement="id-563608aa88295d6a8cc5ad489406b53f" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-2c590d70bbb4575fb972a109857bb06c">
+          <bounds x="294" y="420" width="192" height="60"/>
+        </child>
+        <child id="id-51c5de65710259e98a2f748c4a8bb6e7" archimateElement="id-4084826f54905904a752c420fe3d0829" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-074a0618908c5167a9f6d1da4fc6daf0 id-e0cc1ea21aca5101aab103f8a6b09c60">
+          <bounds x="558" y="420" width="192" height="60"/>
+        </child>
+        <child id="id-ae2fa8bde6545e1db0852b3c5855ee43" archimateElement="id-f63b1f3a89d8568cbd87835d4d4c4e72" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-fa4ba8c38ea3531a967fe611de5a4f11">
+          <bounds x="822" y="420" width="192" height="60"/>
+        </child>
+        <child id="id-23fcbbf2711055619ce38af19a50ce90" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="510" width="1248" height="55"/>
+          <content>BPMN-01 · Tổng tiền = tiền hàng sau giảm + phí giao thu khách. P2 kiểm tra giữ hàng; P3 ghi COD hoặc xác nhận QR trước khi shop xác nhận đơn.
+Mũi tên kích hoạt (Triggering) nối các bước và sự kiện. Vòng tròn rỗng biểu diễn nhánh OR (nếu có).</content>
+        </child>
+        <documentation>02_archimate_chuan_hoa §2.2 · P1 · Tiếp nhận và xác nhận đơn
+
+BPMN-01 · Tổng tiền = tiền hàng sau giảm + phí giao thu khách. P2 kiểm tra giữ hàng; P3 ghi COD hoặc xác nhận QR trước khi shop xác nhận đơn.</documentation>
+      </element>
+      <element name="AM31 · P2 · Giữ chỗ và xuất hàng" id="id-cfc813ef1ae258908d3543863e13e0eb" viewpoint="business_process_cooperation" xsi:type="archimate:ArchimateDiagramModel">
+        <child id="id-22a7c6caa8765ff5bc2cc2412d9b882a" font="1|Segoe UI|14.0|1|WINDOWS|1|-19|0|0|0|700|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="22" width="1248" height="38"/>
+          <content>AM31  |  P2 · Giữ chỗ và xuất hàng</content>
+        </child>
+        <child id="id-920595313c5650c08c204ce23d93a65a" archimateElement="id-a48d4fc56eea5064a3a7c1cc39c5a9be" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="78" width="192" height="60"/>
+          <sourceConnection id="id-d57ead9d17635e14892f8513841de901" source="id-920595313c5650c08c204ce23d93a65a" target="id-180f31c5d5185822b3e448688e4c488f" archimateRelationship="id-5de87776f54f542aaa8e35f5ff176a34" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-180f31c5d5185822b3e448688e4c488f" archimateElement="id-7bed2b74952f520782ec22fb1c701b8a" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-d57ead9d17635e14892f8513841de901">
+          <bounds x="294" y="78" width="192" height="60"/>
+          <feature name="labelExpression" value="P2 Giữ chỗ và xuất&#10;hàng"/>
+          <sourceConnection id="id-4641833cd9ba595c95360fb620198072" source="id-180f31c5d5185822b3e448688e4c488f" target="id-19841583205d56baa6cda25ac87cf897" archimateRelationship="id-6a67f29686df534a8090911cc4006ec4" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-19841583205d56baa6cda25ac87cf897" archimateElement="id-2290d57da74859c8a37b659e3e1571e6" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF0B0" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-4641833cd9ba595c95360fb620198072">
+          <bounds x="558" y="78" width="192" height="60"/>
+          <feature name="labelExpression" value="Dịch vụ xử lý đơn và&#10;kho"/>
+        </child>
+        <child id="id-8b25aee7767c5de489adf17322e73048" archimateElement="id-e01a0d6a9f1852aba424ca12161b7557" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="204" width="192" height="60"/>
+          <sourceConnection id="id-64b1f78fa1ed50e6854a05db28c7e2e8" source="id-8b25aee7767c5de489adf17322e73048" target="id-7826c136a87d5e049a6064c70902577b" archimateRelationship="id-fca7fe638ecd5b85bd0689def4adcb8b" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-7826c136a87d5e049a6064c70902577b" archimateElement="id-08ab0d3082f558a2bc624fa5a4c7de19" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-64b1f78fa1ed50e6854a05db28c7e2e8">
+          <bounds x="294" y="204" width="192" height="60"/>
+          <sourceConnection id="id-f1f9eaf1d2d15cb2afca0880ac7bdd83" source="id-7826c136a87d5e049a6064c70902577b" target="id-6af3ccb7ba99561383721d0ea6ac6036" archimateRelationship="id-8fe142512f34580b9289ce37b08e4a18" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-c27a474bd5715b31a2643274fb5cf06f" source="id-7826c136a87d5e049a6064c70902577b" target="id-05a10ca47a3355549ffb667da7736320" archimateRelationship="id-d95d9d5807ce5f7a9e1d4f8cc888fb51" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-156" endY="-324"/>
+            <bendpoint startX="108" startY="288" endX="-156" endY="-36"/>
+            <bendpoint startX="156" startY="288" endX="-108" endY="-36"/>
+            <bendpoint startX="156" startY="324" endX="-108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-b6e6bc7ba6d75c19b255e259df1a2879" source="id-7826c136a87d5e049a6064c70902577b" target="id-dc7089080e6b5875bf4d36310aad721e" archimateRelationship="id-4c9ffff8719a5a889340768dd5d7bffd" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-420" endY="-324"/>
+            <bendpoint startX="114" startY="0" endX="-414" endY="-324"/>
+            <bendpoint startX="114" startY="174" endX="-414" endY="-150"/>
+            <bendpoint startX="420" startY="174" endX="-108" endY="-150"/>
+            <bendpoint startX="420" startY="324" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-6af3ccb7ba99561383721d0ea6ac6036" archimateElement="id-da823456b002576b98e2e4c6f286e05c" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-f1f9eaf1d2d15cb2afca0880ac7bdd83">
+          <bounds x="513" y="225" width="18" height="18"/>
+          <sourceConnection id="id-3542f813e681536680b1eb868cc883c0" source="id-6af3ccb7ba99561383721d0ea6ac6036" target="id-db8f2536f277520f9a9c345d758dc4be" archimateRelationship="id-ec773f6148ca579d8e1ea31231273388" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-d83617711da65d6089c5bbe6cfbc8b87" source="id-6af3ccb7ba99561383721d0ea6ac6036" target="id-46ad45d0ec985236b83a7243d1c775ac" archimateRelationship="id-f66f3883ecbb520b9967b42bf8c914bd" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="0" startY="18" endX="-132" endY="-90"/>
+            <bendpoint startX="0" startY="108" endX="-132" endY="0"/>
+            <bendpoint startX="24" startY="108" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-db8f2536f277520f9a9c345d758dc4be" archimateElement="id-0d37ad94c7e25607992c9a394c47614d" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-3542f813e681536680b1eb868cc883c0">
+          <bounds x="558" y="204" width="192" height="60"/>
+        </child>
+        <child id="id-46ad45d0ec985236b83a7243d1c775ac" archimateElement="id-90c43e9712c259bfb4a9565d9ccbc447" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-d83617711da65d6089c5bbe6cfbc8b87">
+          <bounds x="558" y="312" width="192" height="60"/>
+          <sourceConnection id="id-425adee7fcd557fbac5d80ce43fae6b7" source="id-46ad45d0ec985236b83a7243d1c775ac" target="id-0c37ddb4cade5081970121c37da80570" archimateRelationship="id-350aa9e56bee524793f3fdd9ba953172" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-0c37ddb4cade5081970121c37da80570" archimateElement="id-2dc59cbb014e5e11bce3ae3462fb0706" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-425adee7fcd557fbac5d80ce43fae6b7">
+          <bounds x="822" y="312" width="192" height="60"/>
+        </child>
+        <child id="id-4b44e05daeb05e47abba9ad7e33b1ec4" archimateElement="id-0e99943704b2532bbd201dbc04b13699" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Đơn đã xác nhận và còn&#10;giữ chỗ"/>
+          <sourceConnection id="id-a64b7671974452ebb645bc78f798b9e4" source="id-4b44e05daeb05e47abba9ad7e33b1ec4" target="id-c9d85655ce995394a59ed923d52af89c" archimateRelationship="id-fb1bc6589cd75ff98f65a10de23cf145" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-c9d85655ce995394a59ed923d52af89c" archimateElement="id-c83211e1a4155d80baf3afe235a67f9f" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-a64b7671974452ebb645bc78f798b9e4">
+          <bounds x="294" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Lấy và đóng gói theo&#10;phiếu giữ chỗ"/>
+          <sourceConnection id="id-cf9341e4c2335c8595e8dadb8d8db6d5" source="id-c9d85655ce995394a59ed923d52af89c" target="id-6a9f1cdb5f94592c976a6870352fcb98" archimateRelationship="id-658e095fc7775f30aca22084662fba38" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-22c32d1fd10150df9d7e93736764226c" source="id-c9d85655ce995394a59ed923d52af89c" target="id-8e5b8b6e21265387bb3538c9989290e6" archimateRelationship="id-b6f3d297404b5d7c823f397f98568ccc" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-684" endY="-108"/>
+            <bendpoint startX="114" startY="0" endX="-678" endY="-108"/>
+            <bendpoint startX="114" startY="42" endX="-678" endY="-66"/>
+            <bendpoint startX="684" startY="42" endX="-108" endY="-66"/>
+            <bendpoint startX="684" startY="108" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-6a9f1cdb5f94592c976a6870352fcb98" archimateElement="id-ee4d938b9ce756619b7c34e3bd0d9bdf" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-cf9341e4c2335c8595e8dadb8d8db6d5">
+          <bounds x="558" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Yêu cầu và nhận mã&#10;vận đơn"/>
+          <sourceConnection id="id-6442301ec98d53c1a048de993f7340af" source="id-6a9f1cdb5f94592c976a6870352fcb98" target="id-8d956f97bffb5cb7a9282184a6203d7d" archimateRelationship="id-eb9653838d2b56f795c2819d633852ae" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-8d956f97bffb5cb7a9282184a6203d7d" archimateElement="id-50ccbcb0f8d05a3fb4ac1c14c293afc1" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-6442301ec98d53c1a048de993f7340af">
+          <bounds x="822" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Bàn giao kiện và ghi&#10;xuất kho"/>
+          <sourceConnection id="id-7c04c0f8989054d9a51bc41d134de8c7" source="id-8d956f97bffb5cb7a9282184a6203d7d" target="id-8512e0dfafec58c2977fbf2c38a7bfdd" archimateRelationship="id-1bc6b18b75715d61bfa0f0ad23817dba" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-3654cac335c15ff8b0961d91fb072ba6" source="id-8d956f97bffb5cb7a9282184a6203d7d" target="id-05a10ca47a3355549ffb667da7736320" archimateRelationship="id-948c2dac1c675058a53359c63853fafb" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-108"/>
+            <bendpoint startX="-114" startY="0" endX="150" endY="-108"/>
+            <bendpoint startX="-114" startY="108" endX="150" endY="0"/>
+            <bendpoint startX="-156" startY="108" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-bcd836331fef5582ac3f384f05959411" source="id-8d956f97bffb5cb7a9282184a6203d7d" target="id-dc7089080e6b5875bf4d36310aad721e" archimateRelationship="id-2b70194da28550908099386477b0665e" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-8512e0dfafec58c2977fbf2c38a7bfdd" archimateElement="id-97dbd0f8630a55c799b9259f4278ad33" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-7c04c0f8989054d9a51bc41d134de8c7">
+          <bounds x="1086" y="420" width="192" height="60"/>
+        </child>
+        <child id="id-07c525540ef65133b9ec0dcc81c70f8b" archimateElement="id-a89eada865435e0f83752d6c7e11ea37" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="528" width="192" height="60"/>
+          <sourceConnection id="id-2f799139a3085dc89a8f7bab3205f112" source="id-07c525540ef65133b9ec0dcc81c70f8b" target="id-55a91b873d575109a6fd310c8f5c60ce" archimateRelationship="id-689c67e6874257cc88f4dc75dab5c0aa" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-55a91b873d575109a6fd310c8f5c60ce" archimateElement="id-18e2e3603bc65566932f973a4a3f36b1" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-2f799139a3085dc89a8f7bab3205f112">
+          <bounds x="294" y="528" width="192" height="60"/>
+          <sourceConnection id="id-1aca0498083e5096815e761319c6a305" source="id-55a91b873d575109a6fd310c8f5c60ce" target="id-05a10ca47a3355549ffb667da7736320" archimateRelationship="id-9f71fb88702e50949c91a5a02196e54b" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-97bd7a98136b5462929866a6977b6468" source="id-55a91b873d575109a6fd310c8f5c60ce" target="id-dc7089080e6b5875bf4d36310aad721e" archimateRelationship="id-c9815ec27260509e96039335bfcb9db2" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-420" endY="0"/>
+            <bendpoint startX="108" startY="-42" endX="-420" endY="-42"/>
+            <bendpoint startX="420" startY="-42" endX="-108" endY="-42"/>
+            <bendpoint startX="420" startY="0" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-05a10ca47a3355549ffb667da7736320" archimateElement="id-faa87b68141756c0b94f5e4d6e47d39e" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-c27a474bd5715b31a2643274fb5cf06f id-3654cac335c15ff8b0961d91fb072ba6 id-1aca0498083e5096815e761319c6a305">
+          <bounds x="558" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-dc7089080e6b5875bf4d36310aad721e" archimateElement="id-24757012a75c570f960444cd6bac8dfd" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-b6e6bc7ba6d75c19b255e259df1a2879 id-bcd836331fef5582ac3f384f05959411 id-97bd7a98136b5462929866a6977b6468">
+          <bounds x="822" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-8e5b8b6e21265387bb3538c9989290e6" archimateElement="id-4084826f54905904a752c420fe3d0829" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-22c32d1fd10150df9d7e93736764226c">
+          <bounds x="1086" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-add50654461b55b3a9a2f14ca195c0b4" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="618" width="1248" height="55"/>
+          <content>BPMN-01 · Giữ chỗ nguyên tử. Khi hủy trước xuất, giải phóng giữ chỗ. Chỉ chuẩn bị giao sau khi đơn đủ điều kiện; ghi xuất kho lúc bàn giao.
+Mũi tên kích hoạt (Triggering) nối các bước và sự kiện. Vòng tròn rỗng biểu diễn nhánh OR (nếu có).</content>
+        </child>
+        <documentation>02_archimate_chuan_hoa §2.2 · P2 · Giữ chỗ và xuất hàng
+
+BPMN-01 · Giữ chỗ nguyên tử. Khi hủy trước xuất, giải phóng giữ chỗ. Chỉ chuẩn bị giao sau khi đơn đủ điều kiện; ghi xuất kho lúc bàn giao.</documentation>
+      </element>
+      <element name="AM32 · P3 · Thu hoặc xác nhận tiền" id="id-30a405308136562cbcde988193a8cff7" viewpoint="business_process_cooperation" xsi:type="archimate:ArchimateDiagramModel">
+        <child id="id-3d02222ed4175fe1ab325c2f89e20b11" font="1|Segoe UI|14.0|1|WINDOWS|1|-19|0|0|0|700|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="22" width="1248" height="38"/>
+          <content>AM32  |  P3 · Thu hoặc xác nhận tiền</content>
+        </child>
+        <child id="id-dcd3119a4c5f597bb060353ed384278e" archimateElement="id-3c3e2bc66f9d5bb5b490c6e224860ea8" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="78" width="192" height="60"/>
+          <sourceConnection id="id-965e752fe3f0530c8ea4793ddbabc774" source="id-dcd3119a4c5f597bb060353ed384278e" target="id-25cb23d801b457a1a879c9b8e894fae0" archimateRelationship="id-482927981bcd5f3abea2ac83784f7d10" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-25cb23d801b457a1a879c9b8e894fae0" archimateElement="id-011c59188e625721917e269a0cb0d331" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-965e752fe3f0530c8ea4793ddbabc774">
+          <bounds x="294" y="78" width="192" height="60"/>
+          <feature name="labelExpression" value="P3 Thu hoặc xác nhận&#10;tiền"/>
+          <sourceConnection id="id-a9b05cd6092a562abb1c54d02c900ec3" source="id-25cb23d801b457a1a879c9b8e894fae0" target="id-1582e4d0feb855f68a06c595baefc98e" archimateRelationship="id-67d0c56bef865781b4b790b28d891f20" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-1582e4d0feb855f68a06c595baefc98e" archimateElement="id-f41eba8ecde05f0e83f6baf93e7e8b9d" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF0B0" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-a9b05cd6092a562abb1c54d02c900ec3">
+          <bounds x="558" y="78" width="192" height="60"/>
+        </child>
+        <child id="id-b61b5051b5135bbf82d85ddcda9a3188" archimateElement="id-668fefef2b6550f48ca23eed996b8ac2" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="822" y="78" width="192" height="60"/>
+          <sourceConnection id="id-37ae930c0f21578ea3b87803dc15a62f" source="id-b61b5051b5135bbf82d85ddcda9a3188" target="id-753f1e4c68525eb4847b2c521420fea7" archimateRelationship="id-30800d3354575a0f8535e7cc4c09bddc" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-2fe91cbdf4205facb85df7bf5d29d269" archimateElement="id-45e66e3788065fb3a8532fbe2ded6dff" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="1086" y="78" width="192" height="60"/>
+          <sourceConnection id="id-0dd3786801825806b75f1933891982e1" source="id-2fe91cbdf4205facb85df7bf5d29d269" target="id-f8bdbd19134c59bd9988e231226874b1" archimateRelationship="id-d0a1ca56a7ba53c4b60483ec07ec5d96" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="684" endY="-234"/>
+            <bendpoint startX="-156" startY="0" endX="636" endY="-234"/>
+            <bendpoint startX="-156" startY="192" endX="636" endY="-42"/>
+            <bendpoint startX="-684" startY="192" endX="108" endY="-42"/>
+            <bendpoint startX="-684" startY="234" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-26bd3629daf552c2abd1709ace07ca03" archimateElement="id-df9b87cbafe0520abeb58983c4d2dd7b" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã chọn phương thức&#10;và giữ hàng"/>
+          <sourceConnection id="id-fdbf021336105196a2abc1e7f6f79085" source="id-26bd3629daf552c2abd1709ace07ca03" target="id-d0d4225cdc9e5c0fada0692586e66940" archimateRelationship="id-4e9fff90c8e05ca4b3227a78eb61a956" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-d0d4225cdc9e5c0fada0692586e66940" archimateElement="id-9bb4ef73396155fdb02456ffa41a391e" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-fdbf021336105196a2abc1e7f6f79085">
+          <bounds x="249" y="225" width="18" height="18"/>
+          <sourceConnection id="id-3bf1bbb2d694536c8df268896e4a32c4" source="id-d0d4225cdc9e5c0fada0692586e66940" target="id-e40def8f038758cd9197841cc9203ded" archimateRelationship="id-79e1d9f0c4725d58947f151a099a1bf9" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-ef2b5e108443500ea2b20cf328fca215" source="id-d0d4225cdc9e5c0fada0692586e66940" target="id-f8bdbd19134c59bd9988e231226874b1" archimateRelationship="id-a202bd56f3a95d6484bbd98607d68dce" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="0" startY="18" endX="-132" endY="-90"/>
+            <bendpoint startX="0" startY="108" endX="-132" endY="0"/>
+            <bendpoint startX="24" startY="108" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-e40def8f038758cd9197841cc9203ded" archimateElement="id-29765917e3fd5fb187089a2cc9ad5702" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-3bf1bbb2d694536c8df268896e4a32c4">
+          <bounds x="294" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="COD • Ghi khoản phải&#10;thu"/>
+          <sourceConnection id="id-5a1d1a0d3b3e5373aa41d6e9b543c7ac" source="id-e40def8f038758cd9197841cc9203ded" target="id-d4779d16514d56139c31c645930bf971" archimateRelationship="id-8e5b51d8e8c9535fa7d2dd6ded9f94db" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="-108" endY="-324"/>
+            <bendpoint startX="-108" startY="324" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-7276a3bc702156e3a8a9744feb0b7b0c" archimateElement="id-499d09bc7c6d5dc9a8cce01e6682b585" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="558" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Đơn COD đã giao&#10;thành công"/>
+          <sourceConnection id="id-7e5698932e0359898bd822c99c7e9501" source="id-7276a3bc702156e3a8a9744feb0b7b0c" target="id-753f1e4c68525eb4847b2c521420fea7" archimateRelationship="id-fa1ee6c834eb57de98fd80a3b58d7f34" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-753f1e4c68525eb4847b2c521420fea7" archimateElement="id-8e7d507f135a52e9b2c323a12b86f46d" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-7e5698932e0359898bd822c99c7e9501 id-37ae930c0f21578ea3b87803dc15a62f">
+          <bounds x="822" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Thu COD đúng tổng&#10;đơn khi giao"/>
+          <sourceConnection id="id-0db1632570445776a77aa525d0c0376a" source="id-753f1e4c68525eb4847b2c521420fea7" target="id-29e3f9e978da52c493be727a670ea049" archimateRelationship="id-16b3657be0cc51c9b6a0e57420edc524" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-29e3f9e978da52c493be727a670ea049" archimateElement="id-c42d93037bc852cc9a8af67512b31e88" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-0db1632570445776a77aa525d0c0376a">
+          <bounds x="1086" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Ghi số COD ĐVVC đã&#10;thu"/>
+          <sourceConnection id="id-c308d53992cf59b9a6c688f39d72988e" source="id-29e3f9e978da52c493be727a670ea049" target="id-d4779d16514d56139c31c645930bf971" archimateRelationship="id-1a874ba5581052bb90973dd58192c010" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="684" endY="-324"/>
+            <bendpoint startX="-114" startY="0" endX="678" endY="-324"/>
+            <bendpoint startX="-114" startY="366" endX="678" endY="42"/>
+            <bendpoint startX="-684" startY="366" endX="108" endY="42"/>
+            <bendpoint startX="-684" startY="324" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-3cad6059f3085fc98a3fb1702397eaa4" source="id-29e3f9e978da52c493be727a670ea049" target="id-3061437ca0975ff186f5fac517f8ada1" archimateRelationship="id-00e80ad08b26538b80f38ac2772b4d04" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-324"/>
+            <bendpoint startX="-108" startY="102" endX="156" endY="-222"/>
+            <bendpoint startX="-156" startY="102" endX="108" endY="-222"/>
+            <bendpoint startX="-156" startY="324" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-f8bdbd19134c59bd9988e231226874b1" archimateElement="id-7c71becc39fa5a4e8a3cecdbc45e9267" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-ef2b5e108443500ea2b20cf328fca215 id-0dd3786801825806b75f1933891982e1">
+          <bounds x="294" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="QR • Tạo intent đúng&#10;tổng đơn"/>
+          <sourceConnection id="id-85c57b65c0a053d2b48bbba9ff33368a" source="id-f8bdbd19134c59bd9988e231226874b1" target="id-881fcb3adaf7514da9d4145cc5ef6c22" archimateRelationship="id-090cf3b21980503d9b735a8c40c2de69" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-56cf1ff9f92a5807834d07f44e4b5602" source="id-f8bdbd19134c59bd9988e231226874b1" target="id-f142bb5a21df5e8fa42583a85b78b302" archimateRelationship="id-e8c703ca1dc6503d9e5910fd2db3ea27" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-156" endY="-216"/>
+            <bendpoint startX="114" startY="0" endX="-150" endY="-216"/>
+            <bendpoint startX="114" startY="216" endX="-150" endY="0"/>
+            <bendpoint startX="156" startY="216" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-881fcb3adaf7514da9d4145cc5ef6c22" archimateElement="id-35dec5cb490554bc82917ef9770afa6e" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-85c57b65c0a053d2b48bbba9ff33368a">
+          <bounds x="513" y="333" width="18" height="18"/>
+          <sourceConnection id="id-5dd20571a2da583cbd6f302dd7bd4c5c" source="id-881fcb3adaf7514da9d4145cc5ef6c22" target="id-be14a79fccd25d7c873ac8fdc2e11df2" archimateRelationship="id-091dfe776acc56198ad9b29fadb4ff49" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-fa325a8bca3e5f56834dc04f6f94705e" source="id-881fcb3adaf7514da9d4145cc5ef6c22" target="id-458e154e8c0751d78e082e89ebea406c" archimateRelationship="id-49ce25ee081a500c87dbd9b0b5ce6253" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="0" startY="18" endX="-132" endY="-90"/>
+            <bendpoint startX="0" startY="108" endX="-132" endY="0"/>
+            <bendpoint startX="24" startY="108" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-be14a79fccd25d7c873ac8fdc2e11df2" archimateElement="id-bfc43d4f525b54e6b3baff8b74766fc8" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-5dd20571a2da583cbd6f302dd7bd4c5c">
+          <bounds x="558" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Callback hợp lệ / đủ&#10;tiền"/>
+          <sourceConnection id="id-10a03dbd8865535e8a27075a9aacf5c7" source="id-be14a79fccd25d7c873ac8fdc2e11df2" target="id-6b87c3a761eb50de8b414f7277a13f8c" archimateRelationship="id-611a05cacde352e493a5b958d099dec3" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-6b87c3a761eb50de8b414f7277a13f8c" archimateElement="id-3133a266e91753c2a3409fd99ba6e8af" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-10a03dbd8865535e8a27075a9aacf5c7">
+          <bounds x="822" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Ghi nhận đã thanh toán&#10;QR"/>
+          <sourceConnection id="id-23c644fd080d57cf8e4316b0ed6723d0" source="id-6b87c3a761eb50de8b414f7277a13f8c" target="id-172a3d45479b5bb0a175f2825c1623fa" archimateRelationship="id-f22ecad80e17570b99b56664b2120559" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-3f5e3a5170645105bcdabf6ec37fc713" source="id-6b87c3a761eb50de8b414f7277a13f8c" target="id-f142bb5a21df5e8fa42583a85b78b302" archimateRelationship="id-af3cedc7414154a0bf6b0678bdd624ca" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-216"/>
+            <bendpoint startX="-114" startY="0" endX="150" endY="-216"/>
+            <bendpoint startX="-114" startY="102" endX="150" endY="-114"/>
+            <bendpoint startX="-156" startY="102" endX="108" endY="-114"/>
+            <bendpoint startX="-156" startY="216" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-31c5142eda0150deab6edef0f6a8838a" source="id-6b87c3a761eb50de8b414f7277a13f8c" target="id-3061437ca0975ff186f5fac517f8ada1" archimateRelationship="id-904f43a656ca57a789940b0f8856d68a" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="-108" endY="-216"/>
+            <bendpoint startX="-108" startY="216" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-172a3d45479b5bb0a175f2825c1623fa" archimateElement="id-2eb04e0e9c5453189dacf75b996ccea3" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-23c644fd080d57cf8e4316b0ed6723d0">
+          <bounds x="1086" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã trả QR, COD vận&#10;đơn bằng 0"/>
+        </child>
+        <child id="id-458e154e8c0751d78e082e89ebea406c" archimateElement="id-0c99a539ead65f8db03e384f9cc32777" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-fa325a8bca3e5f56834dc04f6f94705e">
+          <bounds x="558" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="QR hết hạn trước xác&#10;nhận"/>
+          <sourceConnection id="id-1f5d5227d9235140b0391c75ea7534d2" source="id-458e154e8c0751d78e082e89ebea406c" target="id-56495cab8086581c8903795f3b77922e" archimateRelationship="id-efc4c7c8cd6c572284897cc65b13b5bf" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-56495cab8086581c8903795f3b77922e" archimateElement="id-58684787495f599a9f30d2e4acdf0865" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-1f5d5227d9235140b0391c75ea7534d2">
+          <bounds x="822" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Hủy đơn và giải phóng&#10;hàng giữ"/>
+        </child>
+        <child id="id-d4779d16514d56139c31c645930bf971" archimateElement="id-ac0a19969fa45db196eded64acd7a843" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-5a1d1a0d3b3e5373aa41d6e9b543c7ac id-c308d53992cf59b9a6c688f39d72988e">
+          <bounds x="294" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-f142bb5a21df5e8fa42583a85b78b302" archimateElement="id-fef962db677e52ab90965c3e23b4e8ed" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-56cf1ff9f92a5807834d07f44e4b5602 id-3f5e3a5170645105bcdabf6ec37fc713">
+          <bounds x="558" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-3061437ca0975ff186f5fac517f8ada1" archimateElement="id-aff347cd884a5879a659f2a6db4053d8" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-31c5142eda0150deab6edef0f6a8838a id-3cad6059f3085fc98a3fb1702397eaa4">
+          <bounds x="822" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-4f579e3d79995031939ce92bb79e5ea3" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="618" width="1248" height="55"/>
+          <content>BPMN-01 · COD dự kiến và số thu khi giao đều theo tổng đơn. QR phải khớp mã tham chiếu và số tiền; thông báo lặp chỉ ghi một lần. Vận đơn QR có COD = 0.
+Mũi tên kích hoạt (Triggering) nối các bước và sự kiện. Vòng tròn rỗng biểu diễn nhánh OR (nếu có).</content>
+        </child>
+        <documentation>02_archimate_chuan_hoa §2.2 · P3 · Thu hoặc xác nhận tiền
+
+BPMN-01 · COD dự kiến và số thu khi giao đều theo tổng đơn. QR phải khớp mã tham chiếu và số tiền; thông báo lặp chỉ ghi một lần. Vận đơn QR có COD = 0.</documentation>
+      </element>
+      <element name="AM33 · P4 · Giao và xử lý thất bại" id="id-b2f631e1153d576d8a13535d4d765dc5" viewpoint="business_process_cooperation" xsi:type="archimate:ArchimateDiagramModel">
+        <child id="id-ac77719723a952158e5d81e8ead40960" font="1|Segoe UI|14.0|1|WINDOWS|1|-19|0|0|0|700|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="22" width="1248" height="38"/>
+          <content>AM33  |  P4 · Giao và xử lý thất bại</content>
+        </child>
+        <child id="id-c7afb9cb29a9509ba0fc02edd111a777" archimateElement="id-668fefef2b6550f48ca23eed996b8ac2" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="78" width="192" height="60"/>
+          <sourceConnection id="id-03b33459b1145a3eabd6df8855026e9f" source="id-c7afb9cb29a9509ba0fc02edd111a777" target="id-1cec36323a715e1b81e664760b217a33" archimateRelationship="id-7cdd2d70c9db55cbaa80644583500f40" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-1cec36323a715e1b81e664760b217a33" archimateElement="id-111868e8da355fca96877eb09c5f4a0e" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-03b33459b1145a3eabd6df8855026e9f">
+          <bounds x="294" y="78" width="192" height="60"/>
+          <feature name="labelExpression" value="P4 Giao và xử lý thất&#10;bại"/>
+          <sourceConnection id="id-bf4814bd34385e9a96407e7dec49c2c0" source="id-1cec36323a715e1b81e664760b217a33" target="id-9a15419d4b1353b7a276a29870719503" archimateRelationship="id-c2f526f49d175bf28e036daf4997c0d9" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-9a15419d4b1353b7a276a29870719503" archimateElement="id-187f2ab83be053afb5c7a962f989795d" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF0B0" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-bf4814bd34385e9a96407e7dec49c2c0">
+          <bounds x="558" y="78" width="192" height="60"/>
+        </child>
+        <child id="id-f05094caaa75591c83eca21cd41b7e01" archimateElement="id-05eac9fb0d935070b12f42636507c9b4" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="822" y="78" width="192" height="60"/>
+          <sourceConnection id="id-74a5e051636d5ed69e93f5c3da72fa4c" source="id-f05094caaa75591c83eca21cd41b7e01" target="id-b50a94b7fe7658bdb4715e2bec9e310a" archimateRelationship="id-268806f21f105b2bb7985dcd81d9c3e5" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="108" endY="-234"/>
+            <bendpoint startX="108" startY="234" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-72ee07e9b43058ae86a5c1e7ef8b85df" archimateElement="id-97dbd0f8630a55c799b9259f4278ad33" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="204" width="192" height="60"/>
+          <sourceConnection id="id-2d3a1f8b5431541fa32e150dbb07a36f" source="id-72ee07e9b43058ae86a5c1e7ef8b85df" target="id-ae0c4a627c9257e99f706f1107343e8b" archimateRelationship="id-a15b2998d7285828b29855696d641904" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-ae0c4a627c9257e99f706f1107343e8b" archimateElement="id-4e28581433215a1a97ab270103d4b3db" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-2d3a1f8b5431541fa32e150dbb07a36f id-0860fdf4b0f0502ca07d315db508950b">
+          <bounds x="294" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Giao kiện và gửi kết&#10;quả theo lần giao"/>
+          <sourceConnection id="id-0b65d0b853135600be0f9822c1bc7ca6" source="id-ae0c4a627c9257e99f706f1107343e8b" target="id-eb75319a47235682a149ca0791fc32ff" archimateRelationship="id-d49fe3c8cdbe53b396a3973b2bcf0e00" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-eb75319a47235682a149ca0791fc32ff" archimateElement="id-a016991c395d5191b3a551c2849330d0" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-0b65d0b853135600be0f9822c1bc7ca6">
+          <bounds x="558" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Ghi kết quả và khử&#10;trùng theo mã sự kiện"/>
+          <sourceConnection id="id-213a5c6d29f45f749826bdbb5140fe5b" source="id-eb75319a47235682a149ca0791fc32ff" target="id-1245fc17e7d05bbc9ce87b3083c3208b" archimateRelationship="id-7654aae4bd545c028306d18aec461ccd" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-e42d2b38493d5218ae564d0e61dcb576" source="id-eb75319a47235682a149ca0791fc32ff" target="id-3b69274c6f88517a80cfcbc320d44e54" archimateRelationship="id-011b8dcec2c85b298fdd0ee3ad1d2cd2" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-216"/>
+            <bendpoint startX="-114" startY="0" endX="150" endY="-216"/>
+            <bendpoint startX="-114" startY="216" endX="150" endY="0"/>
+            <bendpoint startX="-156" startY="216" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-61890a8f5ecd5aa8810cb84305619649" source="id-eb75319a47235682a149ca0791fc32ff" target="id-0a7cbb4f382558b3a5565961b99cdb4d" archimateRelationship="id-8953786d0fc75403acbc7dba128d45cc" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="-108" endY="-216"/>
+            <bendpoint startX="-108" startY="216" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-1245fc17e7d05bbc9ce87b3083c3208b" archimateElement="id-29a29a766aa55e4f92ac9096af65d190" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-213a5c6d29f45f749826bdbb5140fe5b">
+          <bounds x="777" y="225" width="18" height="18"/>
+          <sourceConnection id="id-90bc57d6bae85dc0b2628ae76c0e7f2f" source="id-1245fc17e7d05bbc9ce87b3083c3208b" target="id-36ca5d27beaa58a5bb16f451821d7e27" archimateRelationship="id-e0e2d34fe68552fe8d6e3d109fc527d5" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-20bbea85b23f5cfe85c797d2fd2aadd2" source="id-1245fc17e7d05bbc9ce87b3083c3208b" target="id-3eca0ea038fc550185a50baa49c6a57f" archimateRelationship="id-590042f521a45e32a80d177f91e97f69" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-24" startY="0" endX="108" endY="-108"/>
+            <bendpoint startX="-24" startY="108" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-36ca5d27beaa58a5bb16f451821d7e27" archimateElement="id-ad0f0e86e942524ea97d6a8a08f646b5" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-90bc57d6bae85dc0b2628ae76c0e7f2f">
+          <bounds x="822" y="204" width="192" height="60"/>
+        </child>
+        <child id="id-3eca0ea038fc550185a50baa49c6a57f" archimateElement="id-c24a8af69d095d05a001d72bae01a30b" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-20bbea85b23f5cfe85c797d2fd2aadd2">
+          <bounds x="558" y="312" width="192" height="60"/>
+          <sourceConnection id="id-96ae97164e5a5b10ac76147dd110320c" source="id-3eca0ea038fc550185a50baa49c6a57f" target="id-b50a94b7fe7658bdb4715e2bec9e310a" archimateRelationship="id-b14709fc0ead5897b0e8c9a7b033b648" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-b50a94b7fe7658bdb4715e2bec9e310a" archimateElement="id-53c70ba218b05c4eaca88a62e2407785" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-96ae97164e5a5b10ac76147dd110320c id-74a5e051636d5ed69e93f5c3da72fa4c">
+          <bounds x="822" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Kiểm tra lý do và số&#10;lượt giao còn lại"/>
+          <sourceConnection id="id-79d4bdd6f2805a95869e89bd63709fe5" source="id-b50a94b7fe7658bdb4715e2bec9e310a" target="id-b0b25bb88d745370aef188946148153a" archimateRelationship="id-cab8c40ba74b5611a48be80abe7fff1c" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-2dfb8570952d5c3d96634a9447ce9e7f" source="id-b50a94b7fe7658bdb4715e2bec9e310a" target="id-0a7cbb4f382558b3a5565961b99cdb4d" archimateRelationship="id-3064e88c3b2654a48e3f5fb1b3db99f2" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-108"/>
+            <bendpoint startX="-108" startY="108" endX="156" endY="0"/>
+            <bendpoint startX="-156" startY="108" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-b0b25bb88d745370aef188946148153a" archimateElement="id-2972b8b072d95a55b1f8d2886fc42ced" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-79d4bdd6f2805a95869e89bd63709fe5">
+          <bounds x="1041" y="333" width="18" height="18"/>
+          <sourceConnection id="id-0d217722efb15e8cb4cf279d9af3db4f" source="id-b0b25bb88d745370aef188946148153a" target="id-f2c2d1f5e41c55e7896b0fbf8e4d1c1d" archimateRelationship="id-2de5880f6ea65447900414e14ae43609" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="18" startY="0" endX="-114" endY="108"/>
+            <bendpoint startX="24" startY="0" endX="-108" endY="108"/>
+            <bendpoint startX="24" startY="-108" endX="-108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-a2fafb9676985c4c9891023ac31a579f" source="id-b0b25bb88d745370aef188946148153a" target="id-2f2171b05dcb55d791b33612d2d98f43" archimateRelationship="id-f7268af3d5f75817924ea8809f79cc25" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-f2c2d1f5e41c55e7896b0fbf8e4d1c1d" archimateElement="id-05956d2c07265b88a393353fa46c33b1" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-0d217722efb15e8cb4cf279d9af3db4f">
+          <bounds x="1086" y="204" width="192" height="60"/>
+          <sourceConnection id="id-0860fdf4b0f0502ca07d315db508950b" source="id-f2c2d1f5e41c55e7896b0fbf8e4d1c1d" target="id-ae0c4a627c9257e99f706f1107343e8b" archimateRelationship="id-b00aa1c99269512993c93bfec03f51ca" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="684" endY="0"/>
+            <bendpoint startX="-150" startY="0" endX="642" endY="0"/>
+            <bendpoint startX="-150" startY="-42" endX="642" endY="-42"/>
+            <bendpoint startX="-684" startY="-42" endX="108" endY="-42"/>
+            <bendpoint startX="-684" startY="0" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-2f2171b05dcb55d791b33612d2d98f43" archimateElement="id-88fb70be5c6f5b43ba4a1287ece73b0f" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-a2fafb9676985c4c9891023ac31a579f">
+          <bounds x="1086" y="312" width="192" height="60"/>
+          <sourceConnection id="id-40512b5e5931515095ce8c7e582b4236" source="id-2f2171b05dcb55d791b33612d2d98f43" target="id-4f8d0b0c29c9591a8dbf0158f5a96174" archimateRelationship="id-330acb6f89095333b9e9ea565830116d" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-9518ed3a59d8562ab9ef053e86a28017" source="id-2f2171b05dcb55d791b33612d2d98f43" target="id-3b69274c6f88517a80cfcbc320d44e54" archimateRelationship="id-fe07ed0763a851af8a0178aa324ac62f" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="684" endY="-108"/>
+            <bendpoint startX="-114" startY="0" endX="678" endY="-108"/>
+            <bendpoint startX="-114" startY="150" endX="678" endY="42"/>
+            <bendpoint startX="-792" startY="150" endX="0" endY="42"/>
+          </sourceConnection>
+        </child>
+        <child id="id-4f8d0b0c29c9591a8dbf0158f5a96174" archimateElement="id-3a03c3124a015a92b86b4fef8c292e09" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-40512b5e5931515095ce8c7e582b4236">
+          <bounds x="1086" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Kiện chuyển hoàn đã về&#10;kho"/>
+        </child>
+        <child id="id-3b69274c6f88517a80cfcbc320d44e54" archimateElement="id-633c672262ef5b5e84e3eb40553bc0ee" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-e42d2b38493d5218ae564d0e61dcb576 id-9518ed3a59d8562ab9ef053e86a28017">
+          <bounds x="294" y="420" width="192" height="60"/>
+        </child>
+        <child id="id-0a7cbb4f382558b3a5565961b99cdb4d" archimateElement="id-12158fa775c4545c8be932feb724434f" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-61890a8f5ecd5aa8810cb84305619649 id-2dfb8570952d5c3d96634a9447ce9e7f">
+          <bounds x="558" y="420" width="192" height="60"/>
+        </child>
+        <child id="id-2563846a6b4456b6a4b02520c1a5d782" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="510" width="1248" height="55"/>
+          <content>BPMN-01/02 · Sau lần giao thất bại, shop kiểm chính sách và số lượt. Ghi mỗi lần giao theo mã sự kiện; khi hết lượt, chuyển hoàn về kho để P5 tiếp nhận.
+Mũi tên kích hoạt (Triggering) nối các bước và sự kiện. Vòng tròn rỗng biểu diễn nhánh OR (nếu có).</content>
+        </child>
+        <documentation>02_archimate_chuan_hoa §2.2 · P4 · Giao và xử lý thất bại
+
+BPMN-01/02 · Sau lần giao thất bại, shop kiểm chính sách và số lượt. Ghi mỗi lần giao theo mã sự kiện; khi hết lượt, chuyển hoàn về kho để P5 tiếp nhận.</documentation>
+      </element>
+      <element name="AM34 · P5 · Đổi/trả và kiểm chất lượng" id="id-324301e7b70259bfb1facee84d62cb88" viewpoint="business_process_cooperation" xsi:type="archimate:ArchimateDiagramModel">
+        <child id="id-bb0acf6e484d50cbbac95af672e85803" font="1|Segoe UI|14.0|1|WINDOWS|1|-19|0|0|0|700|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="22" width="1557" height="38"/>
+          <content>AM34  |  P5 · Đổi/trả và kiểm chất lượng</content>
+        </child>
+        <child id="id-c1f659263b8a533882d25cb7b30dd184" archimateElement="id-a48d4fc56eea5064a3a7c1cc39c5a9be" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="78" width="192" height="60"/>
+          <sourceConnection id="id-24e47b84564a5fd793744b182cd0161f" source="id-c1f659263b8a533882d25cb7b30dd184" target="id-52f1e422ce0b58d0981e79a086d3c662" archimateRelationship="id-23a6e0b9fb6c5bfe96e38261b3cc6b7a" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-52f1e422ce0b58d0981e79a086d3c662" archimateElement="id-44063d7a313f52ae97a5fd34cbc28632" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-24e47b84564a5fd793744b182cd0161f">
+          <bounds x="294" y="78" width="192" height="60"/>
+          <feature name="labelExpression" value="P5 Đổi/trả và kiểm chất&#10;lượng"/>
+          <sourceConnection id="id-493e076ad7295a8ea828be3fdb7d2873" source="id-52f1e422ce0b58d0981e79a086d3c662" target="id-55a2ac8114c0567eb492b465200b012f" archimateRelationship="id-1ae570c3e4355000b36eb4b506e8eed4" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-55a2ac8114c0567eb492b465200b012f" archimateElement="id-429603c745ca58e99ce1bb9aa22072d9" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF0B0" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-493e076ad7295a8ea828be3fdb7d2873">
+          <bounds x="558" y="78" width="192" height="60"/>
+        </child>
+        <child id="id-b6c2a42a07495c6ea4a47f59d8f6a45b" archimateElement="id-05eac9fb0d935070b12f42636507c9b4" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="822" y="78" width="192" height="60"/>
+          <sourceConnection id="id-40e2ecfbc18c5dddbbca8fe8cbe1a40a" source="id-b6c2a42a07495c6ea4a47f59d8f6a45b" target="id-58fb83794f8259d5953b12f2f11393fe" archimateRelationship="id-ed4e4b0133745720a64bb49d13191ddf" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-234"/>
+            <bendpoint startX="-114" startY="0" endX="150" endY="-234"/>
+            <bendpoint startX="-114" startY="234" endX="150" endY="0"/>
+            <bendpoint startX="-156" startY="234" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-0f887c5f1d0e530c8773fc1fcd377ff2" archimateElement="id-3a03c3124a015a92b86b4fef8c292e09" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Kiện chuyển hoàn đã về&#10;kho"/>
+          <sourceConnection id="id-d547294452e355bba6f60d555b589317" source="id-0f887c5f1d0e530c8773fc1fcd377ff2" target="id-c109ff867c59506fa06cb6abdb8816ca" archimateRelationship="id-2badebc764565b65b391d038d426f3c3" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-552" endY="0"/>
+            <bendpoint startX="420" startY="0" endX="-240" endY="0"/>
+            <bendpoint startX="420" startY="-42" endX="-240" endY="-42"/>
+            <bendpoint startX="660" startY="-42" endX="0" endY="-42"/>
+            <bendpoint startX="660" startY="-24" endX="0" endY="-24"/>
+          </sourceConnection>
+        </child>
+        <child id="id-ec83aaa1685c5eac9e00248fec0b835e" archimateElement="id-08348b1367fe548db203ea4eaf6348be" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã nhận yêu cầu&#10;đổi/trả sau giao"/>
+          <sourceConnection id="id-c470e76f0f28531382f039ef4a313014" source="id-ec83aaa1685c5eac9e00248fec0b835e" target="id-183486d9a8b45bd494026e4ed65cd9fc" archimateRelationship="id-b7fc7cb8dd66566ab62464ec9280cfa8" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-183486d9a8b45bd494026e4ed65cd9fc" archimateElement="id-39ad14d46bee5bf395f03568c849d775" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-c470e76f0f28531382f039ef4a313014">
+          <bounds x="294" y="312" width="192" height="60"/>
+          <sourceConnection id="id-36cf70e44d0852f69761f3b04cdf8142" source="id-183486d9a8b45bd494026e4ed65cd9fc" target="id-46d67dab45b85d28a1bfb04073b0ef06" archimateRelationship="id-1693b5b12dba54229d5297773913653a" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-46d67dab45b85d28a1bfb04073b0ef06" archimateElement="id-546e2554a2ea571e88870eb25260d305" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-36cf70e44d0852f69761f3b04cdf8142">
+          <bounds x="513" y="333" width="18" height="18"/>
+          <sourceConnection id="id-e110f3715f49515ab93e02d4f5b9dc34" source="id-46d67dab45b85d28a1bfb04073b0ef06" target="id-58fb83794f8259d5953b12f2f11393fe" archimateRelationship="id-62ec3d78be4c5072a1b4947a17bb687e" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-54e2c5843890567ab0e26b1c840330a6" source="id-46d67dab45b85d28a1bfb04073b0ef06" target="id-270723eba2575b24ba498b005ad74909" archimateRelationship="id-3c96d71bfbbe5c37bfb9b5f77e9da1c2" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="0" startY="18" endX="132" endY="-90"/>
+            <bendpoint startX="0" startY="108" endX="132" endY="0"/>
+            <bendpoint startX="-24" startY="108" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-58fb83794f8259d5953b12f2f11393fe" archimateElement="id-72de0b71e9255269a5d553838e36c794" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-e110f3715f49515ab93e02d4f5b9dc34 id-40e2ecfbc18c5dddbbca8fe8cbe1a40a">
+          <bounds x="558" y="312" width="192" height="60"/>
+          <sourceConnection id="id-adcc3fa2149d532d96f26e2726bc0386" source="id-58fb83794f8259d5953b12f2f11393fe" target="id-05c1000b9e6a5966953bfcee652b01aa" archimateRelationship="id-70420d3e11f659fab1caadfe3a27b060" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-8dcddabef29557c5bbde77e42cc46dc6" source="id-58fb83794f8259d5953b12f2f11393fe" target="id-e484f4084f5c5a639b13158351f118fe" archimateRelationship="id-8763f915d4b45e76b199df41aa6e21c6" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-270723eba2575b24ba498b005ad74909" archimateElement="id-6ecbea6a58e75e4698b4354f12eebf18" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-54e2c5843890567ab0e26b1c840330a6">
+          <bounds x="294" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Yêu cầu đổi/trả bị từ&#10;chối"/>
+        </child>
+        <child id="id-05c1000b9e6a5966953bfcee652b01aa" archimateElement="id-c1bda0f4c69656d98a3a7b417a5f36c4" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-adcc3fa2149d532d96f26e2726bc0386">
+          <bounds x="558" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Kiện theo RMA đã về&#10;kho"/>
+          <sourceConnection id="id-cd2b839027dd5f1f80005c7db2a5a8a5" source="id-05c1000b9e6a5966953bfcee652b01aa" target="id-c109ff867c59506fa06cb6abdb8816ca" archimateRelationship="id-1d5a01ae70d0523ca63d2b8900e3dd83" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-c109ff867c59506fa06cb6abdb8816ca" archimateElement="id-7c7a983572ea57b6b6b41a9609cb5964" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-cd2b839027dd5f1f80005c7db2a5a8a5 id-d547294452e355bba6f60d555b589317">
+          <bounds x="777" y="225" width="18" height="18"/>
+          <sourceConnection id="id-3816a27cb24b500d8e107e6adebce1b5" source="id-c109ff867c59506fa06cb6abdb8816ca" target="id-44a5049efe5950bc9b1ade2be39fcde2" archimateRelationship="id-01e6f90b696752438fd20d1e1f0ec863" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-44a5049efe5950bc9b1ade2be39fcde2" archimateElement="id-f00dfc35194551f4b524c6428b8dcb35" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-3816a27cb24b500d8e107e6adebce1b5">
+          <bounds x="822" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Quét nhận kiện đúng&#10;một lần"/>
+          <sourceConnection id="id-84dfb937640258f98a7eeb75e107a79c" source="id-44a5049efe5950bc9b1ade2be39fcde2" target="id-7af5e283acc75fe1980335815eae2e5b" archimateRelationship="id-1148bcb1a2bb549fb9c018b0e10d526d" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-23a39db1ecbf50fd8ccd282700ec6e51" source="id-44a5049efe5950bc9b1ade2be39fcde2" target="id-e484f4084f5c5a639b13158351f118fe" archimateRelationship="id-974a3afc7264503cbb555dba709d4a9b" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="0" startY="42" endX="264" endY="-282"/>
+            <bendpoint startX="0" startY="174" endX="264" endY="-150"/>
+            <bendpoint startX="-150" startY="174" endX="114" endY="-150"/>
+            <bendpoint startX="-150" startY="324" endX="114" endY="0"/>
+            <bendpoint startX="-156" startY="324" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-ef3bee490b405b3da8bf763dc9928c7a" source="id-44a5049efe5950bc9b1ade2be39fcde2" target="id-c8064f900f35540b82fbbbef0863ea55" archimateRelationship="id-778df0a359d35afc851567f338f8d287" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="-108" endY="-324"/>
+            <bendpoint startX="-108" startY="324" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-7af5e283acc75fe1980335815eae2e5b" archimateElement="id-30b97ac5a1715290bfc07b6d4fce4681" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-84dfb937640258f98a7eeb75e107a79c">
+          <bounds x="1086" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Kiểm chất lượng thực&#10;nhận"/>
+          <sourceConnection id="id-dd4147223ee25336bbee8ee1865c17db" source="id-7af5e283acc75fe1980335815eae2e5b" target="id-e122edfbb2fd5b6b81cb25e41d639e03" archimateRelationship="id-8d9d3e3be5ed502abd7f7a8882bd471e" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-e64ce982cdca54f4810df14038c06a17" source="id-7af5e283acc75fe1980335815eae2e5b" target="id-c8064f900f35540b82fbbbef0863ea55" archimateRelationship="id-0008c87c0f045e9f9c250f383e78bdfe" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-324"/>
+            <bendpoint startX="-114" startY="0" endX="150" endY="-324"/>
+            <bendpoint startX="-114" startY="318" endX="150" endY="-6"/>
+            <bendpoint startX="-156" startY="318" endX="108" endY="-6"/>
+            <bendpoint startX="-156" startY="324" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-bfa2a2ee692f58f0b70959ce9910325e" source="id-7af5e283acc75fe1980335815eae2e5b" target="id-cf93e2cfb8635a7b88de5e3c118ed8db" archimateRelationship="id-984e0a3bc12658aaa69a5213cc516dfe" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="-108" endY="-324"/>
+            <bendpoint startX="-108" startY="324" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-e122edfbb2fd5b6b81cb25e41d639e03" archimateElement="id-db83ec0749ff5afa829cd21829e3b1e3" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-dd4147223ee25336bbee8ee1865c17db">
+          <bounds x="1305" y="225" width="18" height="18"/>
+          <sourceConnection id="id-c6cea4cd193c5e3f89e3e6b43114b9c7" source="id-e122edfbb2fd5b6b81cb25e41d639e03" target="id-8f1caac0ca3a5509809deb047b6fa700" archimateRelationship="id-2d59429308615e5ea64038a659ca3788" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-b802e6f832785c3488f2b93d7fa02a18" source="id-e122edfbb2fd5b6b81cb25e41d639e03" target="id-edc3f1a668145b3396d2639c5ae6e980" archimateRelationship="id-e383d682ac215ad9850c2fe603762e90" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="0" startY="18" endX="-132" endY="-90"/>
+            <bendpoint startX="0" startY="108" endX="-132" endY="0"/>
+            <bendpoint startX="24" startY="108" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-8f1caac0ca3a5509809deb047b6fa700" archimateElement="id-d58d0805c7425f1aaa7a574d7fb55e78" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-c6cea4cd193c5e3f89e3e6b43114b9c7">
+          <bounds x="1350" y="204" width="192" height="60"/>
+          <sourceConnection id="id-00cffd332818580b801146119c0cf0e9" source="id-8f1caac0ca3a5509809deb047b6fa700" target="id-8336a6367ff55f7e8501e7a45c3d6442" archimateRelationship="id-99a6f81d094554878edbef4fca5954f8" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-24" endY="-162"/>
+            <bendpoint startX="150" startY="0" endX="18" endY="-162"/>
+            <bendpoint startX="150" startY="162" endX="18" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-d4d552cf50695a2398123370f6865ebb" source="id-8f1caac0ca3a5509809deb047b6fa700" target="id-01f475bfab8d5e77aee2934a0c0d4f73" archimateRelationship="id-08dab059718f5ab091bac5f7e0eed7b7" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="108" endY="-324"/>
+            <bendpoint startX="108" startY="324" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-edc3f1a668145b3396d2639c5ae6e980" archimateElement="id-c46cd85c4af8539899803e5dd71e0c98" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-b802e6f832785c3488f2b93d7fa02a18">
+          <bounds x="1350" y="312" width="192" height="60"/>
+          <sourceConnection id="id-19f9c6d1e1915e5a92e6bb10486b2dfd" source="id-edc3f1a668145b3396d2639c5ae6e980" target="id-8336a6367ff55f7e8501e7a45c3d6442" archimateRelationship="id-b24a4f523f455f62b63a11e152d060b7" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-24" endY="-54"/>
+            <bendpoint startX="132" startY="0" endX="0" endY="-54"/>
+            <bendpoint startX="132" startY="30" endX="0" endY="-24"/>
+          </sourceConnection>
+          <sourceConnection id="id-45ec75cd27ad50ecb1c10210e537ad3c" source="id-edc3f1a668145b3396d2639c5ae6e980" target="id-01f475bfab8d5e77aee2934a0c0d4f73" archimateRelationship="id-cb943437b53658f389800cd41b651cba" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="-108" endY="-216"/>
+            <bendpoint startX="-108" startY="216" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-8336a6367ff55f7e8501e7a45c3d6442" archimateElement="id-c2c5e87b0efa5668b3a20ed72a58bdf7" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-00cffd332818580b801146119c0cf0e9 id-19f9c6d1e1915e5a92e6bb10486b2dfd">
+          <bounds x="1569" y="387" width="18" height="18"/>
+          <sourceConnection id="id-612a8254b5a95d9f9f4b7c25c617d81b" source="id-8336a6367ff55f7e8501e7a45c3d6442" target="id-4825709968b658d1913e27be341b405a" archimateRelationship="id-0d458695ed505d1fbf6b3af45a732094" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-4825709968b658d1913e27be341b405a" archimateElement="id-b85c03b8eccd5380a9be30d0bbb5563d" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-612a8254b5a95d9f9f4b7c25c617d81b">
+          <bounds x="1569" y="441" width="18" height="18"/>
+          <sourceConnection id="id-69d56efa39f65a41a02de76cfd2d804a" source="id-4825709968b658d1913e27be341b405a" target="id-749e27e92acc5a49baee13479d48a814" archimateRelationship="id-42785572823b572aa485c99b1c709669" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-80f3fd6c080a5f5bbb8e9ef92fe9581d" source="id-4825709968b658d1913e27be341b405a" target="id-17c2463806295bc9b1633098b02b03a6" archimateRelationship="id-f3aeb83b9bd7568b8baf1f8079cacd9d" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="0" startY="18" endX="396" endY="18"/>
+            <bendpoint startX="0" startY="42" endX="396" endY="42"/>
+            <bendpoint startX="-288" startY="42" endX="108" endY="42"/>
+            <bendpoint startX="-288" startY="0" endX="108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-749e27e92acc5a49baee13479d48a814" archimateElement="id-4cfdd5256b575926944ad33aeaf3841b" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-69d56efa39f65a41a02de76cfd2d804a">
+          <bounds x="1350" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã chốt kiện chuyển&#10;hoàn sau QC"/>
+        </child>
+        <child id="id-17c2463806295bc9b1633098b02b03a6" archimateElement="id-e392dea9154f58f1aecba4886fc1eaf4" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-80f3fd6c080a5f5bbb8e9ef92fe9581d">
+          <bounds x="1086" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã có QC và quyết định&#10;xử lý RMA được duyệt"/>
+          <sourceConnection id="id-2ee2ce8d8e6d57a9ae94ce585d6d9445" source="id-17c2463806295bc9b1633098b02b03a6" target="id-14db789621075639a2598dd2ad621df7" archimateRelationship="id-d216ff3f74ec52fc83dd148e5abf3126" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-14db789621075639a2598dd2ad621df7" archimateElement="id-e107b0b0664d5807b3bec6a047eb78a0" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-2ee2ce8d8e6d57a9ae94ce585d6d9445">
+          <bounds x="822" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="RMA • Đổi hàng / hoàn&#10;tiền đã duyệt"/>
+          <sourceConnection id="id-dd9216599a2c59d698fa2bf0f2014999" source="id-14db789621075639a2598dd2ad621df7" target="id-e484f4084f5c5a639b13158351f118fe" archimateRelationship="id-bd52e80ff5d65c19b107c591e08e8118" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="-108"/>
+            <bendpoint startX="-156" startY="0" endX="108" endY="-108"/>
+            <bendpoint startX="-156" startY="108" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-c0ee84da83e35e12bea0d14c71e534a4" source="id-14db789621075639a2598dd2ad621df7" target="id-cf93e2cfb8635a7b88de5e3c118ed8db" archimateRelationship="id-6acd53b57015585f92bf2501eff902f0" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-156" endY="-108"/>
+            <bendpoint startX="108" startY="108" endX="-156" endY="0"/>
+            <bendpoint startX="156" startY="108" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-e484f4084f5c5a639b13158351f118fe" archimateElement="id-8e34f9316d885991aafdea3b3ea04243" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-8dcddabef29557c5bbde77e42cc46dc6 id-23a39db1ecbf50fd8ccd282700ec6e51 id-dd9216599a2c59d698fa2bf0f2014999">
+          <bounds x="558" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Hồ sơ đổi/trả hoặc&#10;hoàn"/>
+        </child>
+        <child id="id-c8064f900f35540b82fbbbef0863ea55" archimateElement="id-e3b969e1750b5fe5b072813907b8312a" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-ef3bee490b405b3da8bf763dc9928c7a id-e64ce982cdca54f4810df14038c06a17">
+          <bounds x="822" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-cf93e2cfb8635a7b88de5e3c118ed8db" archimateElement="id-3c92b1a5cb18582aa280f3dcd29eafd2" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-bfa2a2ee692f58f0b70959ce9910325e id-c0ee84da83e35e12bea0d14c71e534a4">
+          <bounds x="1086" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Kết quả kiểm chất&#10;lượng"/>
+        </child>
+        <child id="id-01f475bfab8d5e77aee2934a0c0d4f73" archimateElement="id-24757012a75c570f960444cd6bac8dfd" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-d4d552cf50695a2398123370f6865ebb id-45ec75cd27ad50ecb1c10210e537ad3c">
+          <bounds x="1350" y="528" width="192" height="60"/>
+        </child>
+        <child id="id-46cd3f4ce6cd5596b01a946404b1d509" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="618" width="1557" height="55"/>
+          <content>BPMN-02 · Phân biệt chuyển hoàn do giao thất bại và đổi/trả sau giao. Kho thực nhận và QC trước khi tăng tồn; đổi hàng hoặc hoàn tiền chỉ áp dụng cho RMA đã duyệt.
+Mũi tên kích hoạt (Triggering) nối các bước và sự kiện. Vòng tròn rỗng biểu diễn nhánh OR (nếu có).</content>
+        </child>
+        <documentation>02_archimate_chuan_hoa §2.2 · P5 · Đổi/trả và kiểm chất lượng
+
+BPMN-02 · Phân biệt chuyển hoàn do giao thất bại và đổi/trả sau giao. Kho thực nhận và QC trước khi tăng tồn; đổi hàng hoặc hoàn tiền chỉ áp dụng cho RMA đã duyệt.</documentation>
+      </element>
+      <element name="AM35 · P6 · Đối soát và đóng kỳ" id="id-a818679e120c5990946f11dc76a62055" viewpoint="business_process_cooperation" xsi:type="archimate:ArchimateDiagramModel">
+        <child id="id-d088e27aa16c56bd82a7f70c9d91f43b" font="1|Segoe UI|14.0|1|WINDOWS|1|-19|0|0|0|700|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="22" width="1512" height="38"/>
+          <content>AM35  |  P6 · Đối soát và đóng kỳ</content>
+        </child>
+        <child id="id-c52104e89bea5a409d866089f3287cd9" archimateElement="id-3c3e2bc66f9d5bb5b490c6e224860ea8" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFEEAC" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="78" width="192" height="60"/>
+          <sourceConnection id="id-fd2a06d5b4e8597786169f9aca6e2ab4" source="id-c52104e89bea5a409d866089f3287cd9" target="id-4faa48aa911658d18a98785fd20727de" archimateRelationship="id-4535a89efb6259a7baafc16c8bd66d08" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-4faa48aa911658d18a98785fd20727de" archimateElement="id-f7f611b86484573790c808cec3aba5ed" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-fd2a06d5b4e8597786169f9aca6e2ab4">
+          <bounds x="294" y="78" width="192" height="60"/>
+          <sourceConnection id="id-343c78f4984b52a78d8a8c30ae807b31" source="id-4faa48aa911658d18a98785fd20727de" target="id-92f26bf32ee35ca1818d79578b21021e" archimateRelationship="id-29ace88d894557caa6fffc6676061a22" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-92f26bf32ee35ca1818d79578b21021e" archimateElement="id-b1ca1918b9c35197aa72f2512bf053b6" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF0B0" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-343c78f4984b52a78d8a8c30ae807b31">
+          <bounds x="558" y="78" width="192" height="60"/>
+        </child>
+        <child id="id-17775f36d1b95b728afa852b08f47575" archimateElement="id-ac0a19969fa45db196eded64acd7a843" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-346c9a0271795cffaee61568d64a7959 id-61036e4bcf325d73ab70e418f438dae2">
+          <bounds x="30" y="204" width="192" height="60"/>
+        </child>
+        <child id="id-baab4eb39ffc5e0f8652f7aac0c26397" archimateElement="id-6a5016da5b48589c9fb6279a2a6afbdd" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-e0892e0d2e4854319482d9a7ad3bb0f4 id-d5235d1ed98a57c5aa31633e04f714c3">
+          <bounds x="294" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="Bảng kê COD ĐVVC đã&#10;thu"/>
+        </child>
+        <child id="id-1afc845c8a2757fb9842f3ff570e890a" archimateElement="id-9e92435a67ba5dc09e4138f620a61c17" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-656b1cf642b752dfb6e7adae2eaddbdc">
+          <bounds x="822" y="204" width="192" height="60"/>
+          <feature name="labelExpression" value="COD gross vào ngân&#10;hàng"/>
+        </child>
+        <child id="id-c2cbe867015a58929165b56afbfd3790" archimateElement="id-f377e7d7e3495858b3225e6ca82cf7aa" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-2eb044a474d3562ba0f5ad8f31f8c40e">
+          <bounds x="1086" y="204" width="192" height="60"/>
+        </child>
+        <child id="id-0d80b81de84d51128b1a4140fcae6488" archimateElement="id-aff347cd884a5879a659f2a6db4053d8" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-4d238defa9c2525d910c6ea76bbf2bb6">
+          <bounds x="1350" y="204" width="192" height="60"/>
+        </child>
+        <child id="id-a88f5986b6b2567083ea85e3fc7a6a5a" archimateElement="id-9d8a1920836955e782def8f0b411f089" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã nhận bảng kê COD&#10;tháng"/>
+          <sourceConnection id="id-ddff2ff9117b5ab3b04b4724406dd071" source="id-a88f5986b6b2567083ea85e3fc7a6a5a" target="id-ca9e304576b557ea95bbdd113c82dc1f" archimateRelationship="id-5452fa7e7aa1588481e32e5edb485f6d" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-ca9e304576b557ea95bbdd113c82dc1f" archimateElement="id-4445e8f7e74152d5950405b6ae1b137a" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-ddff2ff9117b5ab3b04b4724406dd071">
+          <bounds x="294" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="So sơ bộ số phải thu và&#10;số đã thu"/>
+          <sourceConnection id="id-7af339cf06a05f5a8af2be99b27cf506" source="id-ca9e304576b557ea95bbdd113c82dc1f" target="id-50792c6afc555639a4ca678efd3abd83" archimateRelationship="id-c6961b67d5e5514e9017f1f0d475e2c4" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-156" endY="-108"/>
+            <bendpoint startX="156" startY="0" endX="-108" endY="-108"/>
+            <bendpoint startX="156" startY="108" endX="-108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-346c9a0271795cffaee61568d64a7959" source="id-ca9e304576b557ea95bbdd113c82dc1f" target="id-17775f36d1b95b728afa852b08f47575" archimateRelationship="id-6ac3687710b75f45871815bf10339510" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="156" endY="108"/>
+            <bendpoint startX="-108" startY="-108" endX="156" endY="0"/>
+            <bendpoint startX="-156" startY="-108" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-e0892e0d2e4854319482d9a7ad3bb0f4" source="id-ca9e304576b557ea95bbdd113c82dc1f" target="id-baab4eb39ffc5e0f8652f7aac0c26397" archimateRelationship="id-00fccbb72c6b51609ed29d261d2539e6" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-b75a89c7db165a18a2fd3e0fe349e0d7" archimateElement="id-bca6bfccc8ad5e74b871dd897920a495" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-2b4ce1c247ce506faf5108958271ceef">
+          <bounds x="558" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã ghi nhận tiền COD&#10;vào ngân hàng"/>
+          <sourceConnection id="id-97290e1585115cd6a90b9dfe982e580e" source="id-b75a89c7db165a18a2fd3e0fe349e0d7" target="id-36d0382e76535644879fc9ec2fc85203" archimateRelationship="id-a007ec78c0955ae2b7674717853e639b" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-36d0382e76535644879fc9ec2fc85203" archimateElement="id-1c83ccaf6e145a5cb1131e4fde4e88da" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-97290e1585115cd6a90b9dfe982e580e">
+          <bounds x="822" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Đối chiếu COD ba&#10;nguồn theo tháng"/>
+          <sourceConnection id="id-15ba426aefae596d921925baa7115a72" source="id-36d0382e76535644879fc9ec2fc85203" target="id-3e012ce27865500da7bf15433918b652" archimateRelationship="id-52f98e69a8205be4bbc6cdb8f2d0bad6" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-24" endY="-108"/>
+            <bendpoint startX="132" startY="0" endX="0" endY="-108"/>
+            <bendpoint startX="132" startY="84" endX="0" endY="-24"/>
+          </sourceConnection>
+          <sourceConnection id="id-61036e4bcf325d73ab70e418f438dae2" source="id-36d0382e76535644879fc9ec2fc85203" target="id-17775f36d1b95b728afa852b08f47575" archimateRelationship="id-16220676f219515a86c50ab20f133e26" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="684" endY="108"/>
+            <bendpoint startX="-114" startY="0" endX="678" endY="108"/>
+            <bendpoint startX="-114" startY="-42" endX="678" endY="66"/>
+            <bendpoint startX="-684" startY="-42" endX="108" endY="66"/>
+            <bendpoint startX="-684" startY="-108" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-d5235d1ed98a57c5aa31633e04f714c3" source="id-36d0382e76535644879fc9ec2fc85203" target="id-baab4eb39ffc5e0f8652f7aac0c26397" archimateRelationship="id-27fbbb344f0f564ab5283bd303a3d71f" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="420" endY="108"/>
+            <bendpoint startX="-108" startY="-108" endX="420" endY="0"/>
+            <bendpoint startX="-420" startY="-108" endX="108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-656b1cf642b752dfb6e7adae2eaddbdc" source="id-36d0382e76535644879fc9ec2fc85203" target="id-1afc845c8a2757fb9842f3ff570e890a" archimateRelationship="id-d0d7416f8d8e529b92634ca47f41dc9f" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-30142d4655045482bb2884084fe8fe9b" archimateElement="id-8b7f796e3bd25e8697d6cd9953d8b766" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-9054a1dc3532564eba85bd006103475e">
+          <bounds x="1086" y="312" width="192" height="60"/>
+          <feature name="labelExpression" value="Ghép QR ledger / bảng&#10;kê / sao kê"/>
+          <sourceConnection id="id-ca81bca35630522e9702b50d70e92d96" source="id-30142d4655045482bb2884084fe8fe9b" target="id-3e012ce27865500da7bf15433918b652" archimateRelationship="id-e6bdd3f9996257e1a2c9faa07e421f30" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="-108" startY="0" endX="24" endY="-108"/>
+            <bendpoint startX="-114" startY="0" endX="18" endY="-108"/>
+            <bendpoint startX="-114" startY="108" endX="18" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-2eb044a474d3562ba0f5ad8f31f8c40e" source="id-30142d4655045482bb2884084fe8fe9b" target="id-c2cbe867015a58929165b56afbfd3790" archimateRelationship="id-6a68f94657db554f97f474313f04110e" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-4d238defa9c2525d910c6ea76bbf2bb6" source="id-30142d4655045482bb2884084fe8fe9b" target="id-0d80b81de84d51128b1a4140fcae6488" archimateRelationship="id-5d68b17a3b715a1c9f11cb75ae67c897" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-156" endY="108"/>
+            <bendpoint startX="108" startY="-108" endX="-156" endY="0"/>
+            <bendpoint startX="156" startY="-108" endX="-108" endY="0"/>
+          </sourceConnection>
+          <sourceConnection id="id-f93f4b0346aa54cea5bd59a9bac50561" source="id-30142d4655045482bb2884084fe8fe9b" target="id-bc60ec0bbc9653709436b06ed666e308" archimateRelationship="id-942cbbd39ce45638b1e7b2430bc8f261" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI">
+            <bendpoint startX="108" startY="0" endX="-156" endY="-324"/>
+            <bendpoint startX="108" startY="324" endX="-156" endY="0"/>
+            <bendpoint startX="156" startY="324" endX="-108" endY="0"/>
+          </sourceConnection>
+        </child>
+        <child id="id-b26e9390d179552eacf16b0115398a81" archimateElement="id-bf09a77d9e125b80b9c24bc4b4d690e7" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="1350" y="312" width="192" height="60"/>
+          <sourceConnection id="id-9054a1dc3532564eba85bd006103475e" source="id-b26e9390d179552eacf16b0115398a81" target="id-30142d4655045482bb2884084fe8fe9b" archimateRelationship="id-fb315fa18972521090bf546d02cee941" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-3e012ce27865500da7bf15433918b652" archimateElement="id-484ec5ac048455d5bbf4c3690e64098a" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-15ba426aefae596d921925baa7115a72 id-ca81bca35630522e9702b50d70e92d96">
+          <bounds x="1041" y="441" width="18" height="18"/>
+          <sourceConnection id="id-5e753c62a2175473849f7bcedea7e003" source="id-3e012ce27865500da7bf15433918b652" target="id-000d2dfe44215854abee6feb1e7094f6" archimateRelationship="id-a04b81aaa94e5ea8900adde1f52f57bf" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-000d2dfe44215854abee6feb1e7094f6" archimateElement="id-8d7c1ac5f9a85b85aa14d6ecfa7bed0d" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFFFFF" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-5e753c62a2175473849f7bcedea7e003">
+          <bounds x="1173" y="441" width="18" height="18"/>
+          <sourceConnection id="id-5eb93aa7a6275a27beb805b8aa404efd" source="id-000d2dfe44215854abee6feb1e7094f6" target="id-27c994865cc55a86a1a6d873782824d6" archimateRelationship="id-61da2696238f5464ad261e305ac12102" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-98287ba82e2c5bd9be5545b835a7fbe8" source="id-000d2dfe44215854abee6feb1e7094f6" target="id-284282fcf0d2587797dab71fb10ba426" archimateRelationship="id-5fbbee894f1f595c941020e5ae93b40a" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-27c994865cc55a86a1a6d873782824d6" archimateElement="id-60b53ebf76ba51f3a53f08ad11f7ef78" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-5eb93aa7a6275a27beb805b8aa404efd">
+          <bounds x="1350" y="420" width="192" height="60"/>
+          <sourceConnection id="id-426102cff3ce5c7586da4514e933435f" source="id-27c994865cc55a86a1a6d873782824d6" target="id-a29abc360d435c26be5341761f53c168" archimateRelationship="id-fb0ae42bf20152a99242d4f76f6efe01" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-a29abc360d435c26be5341761f53c168" archimateElement="id-daa1bb222a9e5a018eca52e2e09094be" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-426102cff3ce5c7586da4514e933435f">
+          <bounds x="1350" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã đóng kỳ và lưu dấu&#10;vết"/>
+        </child>
+        <child id="id-284282fcf0d2587797dab71fb10ba426" archimateElement="id-ac98e38614e75f8bb4407de086820706" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-98287ba82e2c5bd9be5545b835a7fbe8">
+          <bounds x="1086" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Lệch tiền hoặc thiếu&#10;chứng từ khi đến hạn"/>
+          <sourceConnection id="id-10ad83adf52654448d12cc8efd4b22be" source="id-284282fcf0d2587797dab71fb10ba426" target="id-eae14431cdf25170bab3bb16348316dd" archimateRelationship="id-f3440069c1435535956e57e991b37ac4" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-eae14431cdf25170bab3bb16348316dd" archimateElement="id-fc2d4dbc7c7c5e42980d36ab33941ecf" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-10ad83adf52654448d12cc8efd4b22be">
+          <bounds x="822" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Mở hồ sơ, điều tra và&#10;kiểm tra lại"/>
+          <sourceConnection id="id-fb1977c0934e5fa5adbff6405f0847ca" source="id-eae14431cdf25170bab3bb16348316dd" target="id-687afc67a93c54978ba5880e96fec0a9" archimateRelationship="id-9b594d23356a55e4bead97b920895230" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-687afc67a93c54978ba5880e96fec0a9" archimateElement="id-9c129fb9332a5c50a7ed4938792cdede" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-fb1977c0934e5fa5adbff6405f0847ca">
+          <bounds x="822" y="636" width="192" height="60"/>
+          <feature name="labelExpression" value="Hồ sơ khoản lệch và&#10;chứng từ"/>
+        </child>
+        <child id="id-bc60ec0bbc9653709436b06ed666e308" archimateElement="id-f6c8250bf8095d61a2feead71056b50a" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-f93f4b0346aa54cea5bd59a9bac50561">
+          <bounds x="1350" y="636" width="192" height="60"/>
+          <feature name="labelExpression" value="Sao kê tiền QR vào&#10;ngân hàng"/>
+        </child>
+        <child id="id-dae0c0ea071e54dda46c4a6b372e851d" archimateElement="id-6e60490f6b09595c8b10e1fde93a4335" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject">
+          <bounds x="30" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã nhận hóa đơn phí&#10;ĐVVC"/>
+          <sourceConnection id="id-7d43ecc774cf5e2aa1a2117fa1988bbf" source="id-dae0c0ea071e54dda46c4a6b372e851d" target="id-829033d570195b7e8d5148e2852e1500" archimateRelationship="id-36979ed23cbd5811b5fde4ab8a8a34e6" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-829033d570195b7e8d5148e2852e1500" archimateElement="id-9cbca3fa95255c74b471a57e374181dd" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-7d43ecc774cf5e2aa1a2117fa1988bbf">
+          <bounds x="294" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Kiểm phí, duyệt và&#10;thanh toán riêng"/>
+          <sourceConnection id="id-8cbb3757dabb5e40ad44f168ddc08211" source="id-829033d570195b7e8d5148e2852e1500" target="id-8300bc58038c5b5da0b2fa3c4aed3b26" archimateRelationship="id-d9272f624c2f58e7892843ce8a911e4e" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+          <sourceConnection id="id-ae8d6844b148573f9b7938d499963b80" source="id-829033d570195b7e8d5148e2852e1500" target="id-55298b64785659d4954f53e633c13f02" archimateRelationship="id-79f4b6acfd1e54ffa3f23e785a96769f" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-55298b64785659d4954f53e633c13f02" archimateElement="id-1b95861802ae5d84a57bc52f7a8ccb28" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF9DA" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-ae8d6844b148573f9b7938d499963b80">
+          <bounds x="294" y="420" width="192" height="60"/>
+        </child>
+        <child id="id-50792c6afc555639a4ca678efd3abd83" archimateElement="id-b3f41eec2c395186a272987d20c1ff98" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF3B6" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-7af339cf06a05f5a8af2be99b27cf506">
+          <bounds x="558" y="420" width="192" height="60"/>
+          <feature name="labelExpression" value="ĐVVC chuyển đủ COD&#10;đã thu"/>
+          <sourceConnection id="id-2b4ce1c247ce506faf5108958271ceef" source="id-50792c6afc555639a4ca678efd3abd83" target="id-b75a89c7db165a18a2fd3e0fe349e0d7" archimateRelationship="id-b0b24dcc1faf5050bc81c5301e1a6b31" xsi:type="archimate:Connection" lineColor="#4E535A" fontColor="#3F454C" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+        </child>
+        <child id="id-8300bc58038c5b5da0b2fa3c4aed3b26" archimateElement="id-07de225ec68f5db2b646fb5b3bb419ae" font="1|Segoe UI|10.0|0|WINDOWS|1|-13|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" lineColor="#81724C" fillColor="#FFF1C8" textPosition="1" xsi:type="archimate:DiagramObject" targetConnections="id-8cbb3757dabb5e40ad44f168ddc08211">
+          <bounds x="558" y="528" width="192" height="60"/>
+          <feature name="labelExpression" value="Đã ghi riêng khoản phí&#10;vận chuyển"/>
+        </child>
+        <child id="id-894f0409a1565794bd983f95f65ceb0f" font="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" fontColor="#20262C" fillColor="#FFFFFF" lineColor="#FFFFFF" textAlignment="1" textPosition="1" borderType="2" xsi:type="archimate:Note">
+          <bounds x="30" y="726" width="1512" height="55"/>
+          <content>BPMN-03 · ĐVVC chuyển đủ COD đã thu sau so sơ bộ. Đối soát QR theo tham chiếu. Chốt kỳ khi nguồn tiền khớp; phí ĐVVC được kiểm và thanh toán riêng.
+Mũi tên kích hoạt (Triggering) nối các bước và sự kiện. Vòng tròn rỗng biểu diễn nhánh OR (nếu có).</content>
+        </child>
+        <documentation>02_archimate_chuan_hoa §2.2 · P6 · Đối soát và đóng kỳ
+
+BPMN-03 · ĐVVC chuyển đủ COD đã thu sau so sơ bộ. Đối soát QR theo tham chiếu. Chốt kỳ khi nguồn tiền khớp; phí ĐVVC được kiểm và thanh toán riêng.</documentation>
       </element>
     </folder>
     <folder name="03 Application" id="id-6f7c83dab7fa5b0b90c1287197b69743">
