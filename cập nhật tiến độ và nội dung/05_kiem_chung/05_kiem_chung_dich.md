@@ -99,6 +99,24 @@ Mỗi hàng bắt đầu từ một yêu cầu. Các cột sau trả lời yêu 
 | NFR-06/08  | G-02,G-04,G-05 | Ledger/audit                                                                 | Adjustment/reconciliation                                             | ADR-02,04    | TC-05, TC-06, TC-08                    |
 | NFR-07     | G-01           | Application quyền sở hữu (ownership)                                         | Phân hệ (Module) thỏa thuận (contracts)                               | ADR-01       | Phụ thuộc (dependency) kiểm thử (test) |
 
+### Truy vết tối thiểu 03 yêu cầu xuyên các mô hình
+
+Traceability matrix giống như một sợi dây nối từ "mục đích làm cái này để làm gì" → "nằm ở phần nào của hệ thống" → "quyết định kỹ thuật nào chi phối" → "làm sao chứng minh nó chạy đúng".
+
+**Ba chuỗi truy vết xuyên mô hình từ yêu cầu đến bằng chứng kiểm thử:**
+
+| Chuỗi | Yêu cầu    | Mục tiêu   | ArchiMate (Business/Application)  | BPMN/API             | ADR            | Kiểm thử            |
+| :---: | ---------- | ---------- | --------------------------------- | -------------------- | -------------- | ------------------- |
+|   1   | FR-01      | G-01, G-05 | P1 / Order Management             | BPMN-01; Orders API  | ADR-01         | TC-01               |
+|   2   | EXT-01     | G-01, G-02 | P3 / Payment + QR Payment Adapter | BPMN-01; QR callback | ADR-03, ADR-04 | TC-01, TC-02, TC-10 |
+|   3   | REQ-COD-01 | G-03       | P4/P5 / Shipping + Return         | BPMN-02              | ADR-02, ADR-03 | TC-06, TC-09        |
+
+**Nhận xét:** Ba chuỗi trên đều đi đủ năm lớp: yêu cầu, mục tiêu, mô hình ArchiMate, BPMN/API, quyết định kiến trúc và bài kiểm thử. Vì vậy mỗi yêu cầu đều có bằng chứng hoàn thành. Các chuỗi có điểm giao nhau rõ ràng:
+
+- Chuỗi 1 và chuỗi 2 cùng nằm trên `BPMN-01` và cùng được `TC-01` kiểm chứng. Luồng đặt hàng và luồng thanh toán QR vì thế được chứng minh trong cùng một kịch bản.
+- Chuỗi 2 và chuỗi 3 cùng chịu `ADR-03`, tức quyết định kiến trúc về tích hợp bên ngoài (adapter, webhook, inbox/outbox). Quyết định này chi phối cả thanh toán QR lẫn vận chuyển và hoàn hàng.
+- Chuỗi 2 (`TC-02`) và chuỗi 3 (`TC-06`) cùng nằm trong nhóm kiểm thử của `FR-10` (audit và ledger). Điều này cho thấy các luồng nghiệp vụ khác nhau đều đổ về một cơ chế ghi vết chung.
+
 ## 5. Điều kiện hoàn thành (Exit criteria)
 
 `Exit criteria` là điều kiện để nhóm được phép kết luận phần thiết kế/prototype đã hoàn thành. Nếu bài kiểm thử quan trọng chưa đạt hoặc số tiền/tồn kho chưa giải thích được, nhóm không nên đánh dấu hoàn thành.
